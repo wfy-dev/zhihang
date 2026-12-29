@@ -1,0 +1,12 @@
+{
+  "name": "zhihang-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev:all",
+    "dev:all": "npm run dev:jobseeker & npm run dev:hr & npm run dev:admin; wait",
+    "dev:jobseeker": "npm --prefix apps/web-jobseeker run dev",
+    "dev:hr": "pnpm --dir apps/web-hr dev",
+    "dev:admin": "npm --prefix apps/web-admin/zhihagn-admin/zhihang-admin run dev",
+    "build:all": "npm --prefix apps/web-jobseeker run build && pnpm --dir apps/web-hr build && npm --prefix apps/web-admin/zhihagn-admin/zhihang-admin run build"
+  }
+}

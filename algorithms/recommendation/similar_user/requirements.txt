@@ -1,0 +1,8 @@
+# 相似用户推荐引擎依赖
+# --- FastAPI 服务依赖 ---
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-dotenv>=1.0.0
+psycopg2-binary>=2.9.9
+pydantic>=2.5.0
+pydantic-settings>=2.1.0

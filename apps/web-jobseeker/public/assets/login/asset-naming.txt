@@ -1,0 +1,5 @@
+Place login assets in this folder with these exact names:
+1) login-bg-4k.jpg      (required, your first confirmed login background image)
+2) zhihang-logo.svg     (optional, logo used in future header branding)
+3) login-cloud-mask.png (optional, transparent cloud texture overlay)
+4) plane-paper-normal.webp (optional, normal texture for richer paper folds)

@@ -1,0 +1,101 @@
+/* 
+ * 职航 AI 面试平台 - 全局主题变量库
+ * Visual Identity System (VIS) v1.0
+ * 设计哲学：统一性、分层感、科技感、专业度
+ */
+
+:root {
+  /* ========================================
+     2.1 色彩体系 - Color System
+     ======================================== */
+  
+  /* 品牌主色 */
+  --brand-primary: #2563ff;        /* 品牌蓝 - 核心交互元素 */
+  --brand-deep: #1746c7;           /* 深蓝 - 强调层级 */
+  --cyan: #00b8a9;                 /* 青绿 - 成功/积极状态 */
+  --amber: #f4a629;                /* 琥珀黄 - 警告/点缀色 */
+  
+  /* 中性色阶 - Neutral Scale */
+  --ink: #13213a;                  /* 主文本 - 高对比度阅读 */
+  --muted: #63718c;                /* 次要文本 - 辅助信息 */
+  --soft: #eef5ff;                 /* 浅蓝灰背景 - 页面底色 */
+  --line: rgba(37, 99, 255, 0.14); /* 分隔线 - 微妙边界 */
+
+  /* ========================================
+     渐变方案 - Gradient System
+     ======================================== */
+  
+  /* 展示型渐变（标题、Hero区域） */
+  --display-gradient: linear-gradient(128deg, #0d1b36 0%, #1746c7 48%, #009a8f 100%);
+  
+  /* 按钮主渐变 */
+  --gradient-button-primary: linear-gradient(135deg, #2563ff 0%, #00b8a9 100%);
+  
+  /* 页面背景渐变 */
+  --gradient-bg-light: linear-gradient(180deg, #f8fbff 0%, #eef5ff 48%, #ffffff 100%);
+  
+  /* 卡片柔和渐变 */
+  --gradient-card-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 255, 0.86));
+
+  /* ========================================
+     2.3 圆角规范 - Radius System
+     ======================================== */
+  --radius-sm: 8px;                /* 小圆角 - 标签、徽章 */
+  --radius-md: 12px;               /* 中圆角 - 输入框、小卡片 */
+  --radius-lg: 20px;               /* 大圆角 - 主卡片、面板 */
+  --radius-xl: 30px;               /* 超大圆角 - 舞台容器 */
+  --radius-round: 999px;           /* 胶囊形 - 按钮、标签 */
+
+  /* ========================================
+     2.4 阴影系统 - Shadow System
+     ======================================== */
+  --shadow-soft: 0 12px 28px rgba(28, 42, 75, 0.05);      /* 轻柔浮起 */
+  --shadow-medium: 0 18px 44px rgba(31, 59, 104, 0.12);   /* 中等悬浮 */
+  --shadow-strong: 0 34px 90px rgba(31, 59, 104, 0.15);   /* 强烈立体 */
+  
+  /* ========================================
+     4.1 过渡动画 - Motion System
+     ======================================== */
+  --motion-base: 200ms cubic-bezier(0.2, 0, 0, 1);        /* 基础交互 */
+  --motion-page: 360ms cubic-bezier(0.22, 1, 0.36, 1);    /* 页面入场 */
+  --motion-slow: 480ms cubic-bezier(0.22, 1, 0.36, 1);    /* 慢速动效 */
+}
+
+/* ========================================
+   全局应用样式 - Global Styles
+   ======================================== */
+
+/* 中文字体栈 - 优先使用现代开源字体 */
+body {
+  font-family: "Alibaba PuHuiTi 3.0", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--gradient-bg-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 255, 0.2);
+  border-radius: var(--radius-round);
+  transition: background var(--motion-base);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 255, 0.4);
+}
+
+/* 选中文本颜色 */
+::selection {
+  background: rgba(37, 99, 255, 0.15);
+  color: var(--brand-deep);
+}

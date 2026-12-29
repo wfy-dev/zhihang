@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.AnnotationMapper">
+    
+    <select id="selectBySessionId" resultType="gzu.org.zhihangmanager.domain.Annotation">
+        SELECT a.*
+        FROM annotations a
+        INNER JOIN qa_records q ON a.qa_id = q.qa_id
+        WHERE q.session_id = #{sessionId}
+        ORDER BY a.created_at DESC
+    </select>
+    
+    <select id="countByHrId" resultType="int">
+        SELECT COUNT(*)
+        FROM annotations
+        WHERE hr_id = #{hrId}
+    </select>
+    
+</mapper>

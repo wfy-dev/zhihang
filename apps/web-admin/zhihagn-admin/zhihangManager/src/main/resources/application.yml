@@ -1,0 +1,32 @@
+server:
+  port: 8090
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/zhihang
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+  redis:
+    host: redis
+    port: 6379
+    password: 
+    database: 0
+  mvc:
+    pathmatch:
+      # Spring Boot 2.6 及以上版本需要此配置解决Swagger启动报错问题
+      matching-strategy: ant_path_matcher
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto  # PostgreSQL 支持 SERIAL 自增主键
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # PostgreSQL 需要开启驼峰命名自动映射
+    map-underscore-to-camel-case: true
+
+# Knife4j 相关配置
+knife4j:
+  enable: true

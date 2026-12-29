@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.ModelVersionMapper">
+    
+    <!-- 更新模型灰度比例和状态 -->
+    <update id="updateGrayRatio">
+        UPDATE model_versions
+        SET gray_ratio = #{grayRatio},
+            status = #{status},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE model_id = #{modelId}
+    </update>
+    
+    <!-- 回滚模型状态 -->
+    <update id="rollbackModel">
+        UPDATE model_versions
+        SET status = 'rollback',
+            gray_ratio = 0,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE model_id = #{modelId}
+    </update>
+    
+    <!-- 激活指定模型为生产版本 -->
+    <update id="activateAsProduction">
+        UPDATE model_versions
+        SET status = 'production',
+            gray_ratio = 100,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE model_id = #{modelId}
+    </update>
+    
+</mapper>

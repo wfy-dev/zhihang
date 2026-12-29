@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.JobRegulateMapper">
+
+    <select id="selectJobRegulatePage" resultType="gzu.org.zhihangmanager.controller.admin.vo.JobRegulateVO">
+        SELECT
+            j.job_id AS jobId,
+            j.title AS title,
+            j.company_id AS companyId,
+            c.name AS companyName,
+            j.status AS status,
+            j.salary_type AS salaryType,
+            j.salary_min AS salaryMin,
+            j.salary_max AS salaryMax,
+            j.city AS city,
+            j.publish_time AS publishTime,
+            COALESCE(cp.complaint_count, 0) AS complaintCount
+        FROM jobs j
+        LEFT JOIN companies c ON j.company_id = c.company_id
+        LEFT JOIN (
+            SELECT target_id, COUNT(*) AS complaint_count
+            FROM complaints
+            WHERE target_type = 'job'
+            GROUP BY target_id
+        ) cp ON j.job_id = cp.target_id
+        <where>
+            (j.deleted_at IS NULL)
+            <if test="query.jobTitle != null and query.jobTitle != ''">
+                AND j.title ILIKE '%' || #{query.jobTitle} || '%'
+            </if>
+            <if test="query.companyName != null and query.companyName != ''">
+                AND c.name ILIKE '%' || #{query.companyName} || '%'
+            </if>
+            <if test="query.status != null and query.status != ''">
+                AND j.status = #{query.status}
+            </if>
+            <if test="query.minSalary != null">
+                AND j.salary_min &gt;= #{query.minSalary}
+            </if>
+            <if test="query.maxSalary != null">
+                AND j.salary_max &lt;= #{query.maxSalary}
+            </if>
+        </where>
+        ORDER BY complaintCount DESC, j.publish_time DESC NULLS LAST
+    </select>
+</mapper>

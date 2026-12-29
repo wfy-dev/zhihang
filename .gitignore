@@ -1,0 +1,39 @@
+# macOS / Windows
+.DS_Store
+._*
+Thumbs.db
+nul
+
+# IDE
+.idea/
+.vscode/
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+**/venv/
+**/.venv/
+
+# Node
+node_modules/
+dist/
+build/
+.pnpm-store/
+
+# Logs
+*.log
+
+# Environment files (keep only templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Archives, installers & local test scripts/recordings
+*.zip
+*.exe
+test_ssh*.py
+test.webm

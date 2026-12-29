@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.OperationLogMapper">
+
+    <select id="selectByTargetId" resultType="gzu.org.zhihangmanager.domain.OperationLog">
+        SELECT log_id, operator_id, operator_type, action, target_type, target_id, details,
+               ip_address, module, result, error_msg, request_params, response_data,
+               user_agent, created_at
+        FROM operation_logs
+        WHERE target_type = #{targetType} AND target_id = #{targetId}
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 自定义INSERT语句，处理PostgreSQL的jsonb类型 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="logId">
+        INSERT INTO operation_logs (
+            operator_id, operator_type, action, target_type, target_id, details,
+            ip_address, module, result, error_msg, request_params, response_data,
+            user_agent, created_at
+        )
+        VALUES (
+            #{operatorId},
+            #{operatorType},
+            #{action},
+            #{targetType},
+            #{targetId},
+            #{details}::jsonb,
+            #{ipAddress},
+            #{module},
+            #{result},
+            #{errorMsg},
+            #{requestParams}::jsonb,
+            #{responseData}::jsonb,
+            #{userAgent},
+            NOW()
+        )
+    </insert>
+
+</mapper>

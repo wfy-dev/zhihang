@@ -1,0 +1,303 @@
+:root {
+  --zh-color-brand-primary: #2563ff;
+  --zh-color-brand-secondary: #1746c7;
+  --zh-color-brand-accent: #00b8a9;
+  --zh-color-brand-highlight: #f4a629;
+  --zh-color-bg-canvas: #f4f8ff;
+  --zh-color-bg-canvas-alt: #eef4ff;
+  --zh-color-surface: #ffffff;
+  --zh-color-surface-soft: #f7fbff;
+  --zh-color-text-primary: #1c2a4b;
+  --zh-color-text-secondary: #5d6b8a;
+  --zh-color-text-tertiary: #7a89a9;
+  --zh-color-border-soft: #d7e3ff;
+  --zh-color-border-strong: #b8ccff;
+  --zh-color-primary-soft: rgba(37, 99, 255, 0.12);
+  --zh-color-primary-strong: #1d4ed8;
+  --zh-color-success: #16c47f;
+  --zh-color-warning: #ffb020;
+  --zh-color-danger: #ff4d6d;
+  --zh-gradient-brand-main: linear-gradient(135deg, #2563ff 0%, #1746c7 48%, #00b8a9 100%);
+  --zh-gradient-button-primary: linear-gradient(135deg, #2563ff 0%, #00b8a9 100%);
+  --zh-gradient-card-soft: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  --zh-gradient-card-accent: linear-gradient(135deg, rgba(37, 99, 255, 0.1) 0%, rgba(0, 184, 169, 0.1) 100%);
+  --zh-font-display:
+    'Alimama DongFangDaKai', 'TsangerYuYangT W05', 'Source Han Serif SC', 'Noto Serif CJK SC',
+    'Songti SC', 'STSong', 'PingFang SC', serif;
+  --zh-gradient-display-text: linear-gradient(128deg, #0d1b36 0%, #1746c7 48%, #009a8f 100%);
+  --zh-shadow-display-text: 0 18px 38px rgba(23, 70, 199, 0.14);
+  --zh-radius-sm: 8px;
+  --zh-radius-md: 12px;
+  --zh-radius-lg: 16px;
+  --zh-radius-xl: 24px;
+  --zh-shadow-soft: 0 8px 24px rgba(37, 99, 255, 0.08);
+  --zh-shadow-medium: 0 16px 40px rgba(28, 42, 75, 0.12);
+  --zh-shadow-strong: 0 24px 64px rgba(28, 42, 75, 0.16);
+  --zh-shadow-focus: 0 0 0 3px rgba(37, 99, 255, 0.22);
+  --zh-motion-fast: 140ms;
+  --zh-motion-base: 220ms;
+  --zh-motion-slow: 320ms;
+  --zh-motion-page: 420ms;
+  --zh-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --zh-easing-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --el-color-primary: var(--zh-color-brand-primary);
+  --el-color-primary-light-3: #4c7cff;
+  --el-color-primary-light-5: #8da6ff;
+  --el-color-primary-light-7: #b8c8ff;
+  --el-color-primary-light-8: #d1dcff;
+  --el-color-primary-light-9: #eaf0ff;
+  --el-color-primary-dark-2: var(--zh-color-primary-strong);
+  --el-color-success: var(--zh-color-success);
+  --el-color-warning: var(--zh-color-warning);
+  --el-color-danger: var(--zh-color-danger);
+  --el-text-color-primary: var(--zh-color-text-primary);
+  --el-text-color-regular: var(--zh-color-text-secondary);
+  --el-text-color-secondary: var(--zh-color-text-tertiary);
+  --el-border-color: var(--zh-color-border-soft);
+  --el-border-color-light: #e7efff;
+  --el-border-color-lighter: #edf4ff;
+  --el-bg-color-page: var(--zh-color-bg-canvas);
+  --el-bg-color: var(--zh-color-surface);
+  --el-fill-color-light: var(--zh-color-surface-soft);
+
+  --zh-color-primary: var(--zh-color-brand-primary);
+  --zh-color-primary-hover: var(--el-color-primary-light-3);
+  --zh-color-primary-light: var(--el-color-primary-light-8);
+  --zh-color-primary-dark: var(--zh-color-primary-strong);
+  --zh-bg-body: var(--zh-color-bg-canvas);
+  --zh-bg-container: var(--zh-color-surface);
+  --zh-bg-overlay: var(--zh-color-surface);
+  --zh-text-primary: var(--zh-color-text-primary);
+  --zh-text-regular: var(--zh-color-text-secondary);
+  --zh-text-secondary: var(--zh-color-text-tertiary);
+  --zh-text-placeholder: #98a5bf;
+  --zh-border-color: var(--zh-color-border-soft);
+  --zh-border-color-light: #e7efff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--zh-text-regular);
+  background-image:
+    linear-gradient(120deg, rgba(37, 99, 255, 0.08), rgba(0, 184, 169, 0.07) 46%, rgba(244, 166, 41, 0.04)),
+    repeating-linear-gradient(90deg, rgba(37, 99, 255, 0.055) 0 1px, transparent 1px 76px),
+    repeating-linear-gradient(0deg, rgba(0, 184, 169, 0.038) 0 1px, transparent 1px 76px),
+    linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+  background-attachment: fixed;
+  background-size: 150% 150%, 76px 76px, 76px 76px, cover;
+  animation: zh-admin-canvas 18s var(--zh-easing-standard) infinite alternate;
+  font-family: 'Alibaba PuHuiTi 3.0', 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', Inter,
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--zh-color-primary-soft);
+  color: var(--zh-text-primary);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--zh-shadow-focus);
+  border-radius: var(--zh-radius-sm);
+}
+
+.el-loading-mask {
+  background-color: rgba(247, 251, 255, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.el-card {
+  border: 1px solid rgba(37, 99, 255, 0.15);
+  border-radius: var(--zh-radius-md);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 251, 255, 0.9)),
+    var(--zh-gradient-card-soft);
+  box-shadow: var(--zh-shadow-soft);
+  backdrop-filter: blur(14px);
+  animation: zh-admin-surface-in var(--zh-motion-page) var(--zh-easing-enter) both;
+  transition:
+    box-shadow var(--zh-motion-base) var(--zh-easing-standard),
+    border-color var(--zh-motion-base) var(--zh-easing-standard);
+}
+
+.el-card:hover {
+  border-color: rgba(37, 99, 255, 0.26);
+  box-shadow: var(--zh-shadow-medium);
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--zh-border-color-light);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 251, 255, 0.74));
+  color: var(--zh-text-primary);
+  font-weight: 700;
+}
+
+.el-button {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  transition:
+    transform var(--zh-motion-fast) var(--zh-easing-standard),
+    box-shadow var(--zh-motion-fast) var(--zh-easing-standard),
+    filter var(--zh-motion-fast) var(--zh-easing-standard),
+    border-color var(--zh-motion-fast) var(--zh-easing-standard);
+}
+
+.el-button:hover {
+  transform: translateY(-1px);
+}
+
+.el-button:active {
+  transform: translateY(0);
+}
+
+.el-button--primary {
+  border: none;
+  background: var(--zh-gradient-button-primary);
+  box-shadow: 0 12px 24px rgba(37, 99, 255, 0.24);
+}
+
+.el-button--primary:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 16px 30px rgba(37, 99, 255, 0.28);
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: 10px !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: inset 0 0 0 1px var(--zh-border-color-light) !important;
+  transition:
+    box-shadow var(--zh-motion-fast) var(--zh-easing-standard),
+    background-color var(--zh-motion-fast) var(--zh-easing-standard);
+}
+
+.el-input__wrapper:hover,
+.el-select__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 255, 0.34) !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow:
+    inset 0 0 0 1px var(--zh-color-primary),
+    var(--zh-shadow-focus) !important;
+}
+
+.el-table {
+  border: 1px solid var(--zh-border-color-light);
+  border-radius: var(--zh-radius-md);
+  overflow: hidden;
+  background: var(--zh-bg-container);
+  box-shadow: 0 12px 28px rgba(28, 42, 75, 0.05);
+}
+
+.el-table th.el-table__cell {
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+  color: var(--zh-text-primary);
+  font-weight: 700;
+}
+
+.el-table td.el-table__cell,
+.el-table th.el-table__cell {
+  border-bottom-color: var(--zh-border-color-light);
+}
+
+.el-table__row:hover > td.el-table__cell {
+  background: rgba(37, 99, 255, 0.055) !important;
+}
+
+.el-tag {
+  border-radius: 999px;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.el-dialog,
+.el-drawer {
+  border-radius: var(--zh-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--zh-shadow-strong);
+}
+
+.el-dialog__header,
+.el-drawer__header {
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--zh-border-color-light);
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+}
+
+.el-dialog__body,
+.el-drawer__body {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+}
+
+.el-pagination.is-background .btn-next,
+.el-pagination.is-background .btn-prev,
+.el-pagination.is-background .el-pager li {
+  border: 1px solid var(--zh-border-color-light);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  border-color: transparent;
+  background: var(--zh-gradient-button-primary);
+  box-shadow: 0 8px 18px rgba(37, 99, 255, 0.22);
+}
+
+@keyframes zh-admin-canvas {
+  from {
+    background-position: 0% 0%, 0 0, 0 0, center;
+  }
+  to {
+    background-position: 100% 100%, 24px 0, 0 24px, center;
+  }
+}
+
+@keyframes zh-admin-surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

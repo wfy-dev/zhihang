@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.SysUserMapper">
+
+    <select id="selectJobSeekerPage" resultType="gzu.org.zhihangmanager.domain.SysUser">
+        SELECT 
+            u.user_id, u.username, u.phone, u.email, u.status, u.role_type, u.created_at,
+            p.real_name AS realName, 
+            p.school AS school,
+            p.desired_job_title AS desiredJobTitle, 
+            p.current_status AS currentStatus
+        FROM users u
+        LEFT JOIN job_seeker_profiles p ON u.user_id = p.user_id
+        <where>
+            u.role_type = 'job_seeker' AND (u.status != 'deleted' OR u.status IS NULL)
+            <if test="query.username != null and query.username != ''">
+                AND (u.username ILIKE '%' || #{query.username} || '%' OR p.real_name ILIKE '%' || #{query.username} || '%')
+            </if>
+            <if test="query.school != null and query.school != ''">
+                AND p.school ILIKE '%' || #{query.school} || '%'
+            </if>
+            <if test="query.education != null and query.education != ''">
+                AND p.education = #{query.education}
+            </if>
+            <if test="query.status != null and query.status != ''">
+                AND u.status = #{query.status}
+            </if>
+            <if test="query.startTime != null">
+                AND u.created_at &gt;= #{query.startTime}
+            </if>
+            <if test="query.endTime != null">
+                AND u.created_at &lt;= #{query.endTime}
+            </if>
+        </where>
+        ORDER BY u.created_at DESC
+    </select>
+
+</mapper>

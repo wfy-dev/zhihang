@@ -1,0 +1,163 @@
+services:
+  # ==========================================
+  # 基础设施服务
+  # ==========================================
+  postgres:
+    image: postgres:15-alpine
+    container_name: zhihang-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-123456}
+      POSTGRES_DB: zhihang
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # 如果有初始化脚本，可以映射到 /docker-entrypoint-initdb.d/
+      # - ./001_init_schema.sql:/docker-entrypoint-initdb.d/001_init_schema.sql
+    networks:
+      - zhihang-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: zhihang-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    networks:
+      - zhihang-network
+
+  # ==========================================
+  # 后端核心服务
+  # ==========================================
+  api-gateway:
+    build:
+      context: .
+      dockerfile: apps/api-gateway/Dockerfile
+    container_name: zhihang-api-gateway
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-123456}
+      - DB_NAME=zhihang
+      - AUTH_TOKEN_SECRET=change-me-in-production
+      # 可以配置其他需要的大模型 API_KEY 环境变量
+    depends_on:
+      - postgres
+    networks:
+      - zhihang-network
+
+  interview-backend:
+    build:
+      context: ./apps/zhihang-agent-interview/interview-backend
+    container_name: zhihang-interview-backend
+    restart: always
+    ports:
+      - "8001:8001"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-123456}
+      - DB_NAME=zhihang
+      - AUTH_TOKEN_SECRET=change-me-in-production
+      - MINIO_EXTERNAL_HOST=localhost:9005
+    depends_on:
+      - postgres
+    networks:
+      - zhihang-network
+
+  zhihang-manager:
+    build:
+      context: ./apps/web-admin/zhihagn-admin/zhihangManager
+    container_name: zhihang-manager
+    restart: always
+    ports:
+      - "8090:8090"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/zhihang
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:-123456}
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PORT=6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - zhihang-network
+
+  # ==========================================
+  # 前端代理服务 (Nginx)
+  # ==========================================
+  web-jobseeker:
+    build:
+      context: ./apps/web-jobseeker
+    container_name: zhihang-web-jobseeker
+    restart: always
+    ports:
+      - "5174:80"
+    networks:
+      - zhihang-network
+
+  web-hr:
+    build:
+      context: ./apps/web-hr
+    container_name: zhihang-web-hr
+    restart: always
+    ports:
+      - "5173:80"
+    networks:
+      - zhihang-network
+
+  zhihang-admin-ui:
+    build:
+      context: ./apps/web-admin/zhihagn-admin/zhihang-admin
+    container_name: zhihang-admin-ui
+    restart: always
+    ports:
+      - "3000:80"
+    networks:
+      - zhihang-network
+
+  interview-frontend:
+    build:
+      context: ./apps/zhihang-agent-interview/interview-frontend
+    container_name: zhihang-interview-frontend
+    restart: always
+    ports:
+      - "3001:80"
+    networks:
+      - zhihang-network
+
+  minio:
+    image: minio/minio
+    container_name: zhihang-minio
+    restart: always
+    ports:
+      - "9005:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - miniodata:/data
+    networks:
+      - zhihang-network
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+
+networks:
+  zhihang-network:
+    driver: bridge

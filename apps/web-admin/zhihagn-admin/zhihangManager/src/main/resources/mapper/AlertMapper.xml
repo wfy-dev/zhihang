@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.AlertMapper">
+
+    <select id="selectActiveAlerts" resultType="gzu.org.zhihangmanager.domain.Alert">
+        SELECT alert_id, level, source, service_name, message, status, handler_id,
+               handler_name, target_user_id, target_ip, target_type, rule_name, evidence,
+               assigned_at, resolved_at, resolve_note, created_at
+        FROM alerts
+        WHERE status = 'active'
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByUserId" resultType="gzu.org.zhihangmanager.domain.Alert">
+        SELECT alert_id, level, source, service_name, message, status, handler_id,
+               handler_name, target_user_id, target_ip, target_type, rule_name, evidence,
+               assigned_at, resolved_at, resolve_note, created_at
+        FROM alerts
+        WHERE handler_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+    
+    <select id="selectByServiceName" resultType="gzu.org.zhihangmanager.domain.Alert">
+        SELECT alert_id, level, source, service_name, message, status, handler_id,
+               handler_name, target_user_id, target_ip, target_type, rule_name, evidence,
+               assigned_at, resolved_at, resolve_note, created_at
+        FROM alerts
+        WHERE service_name = #{serviceName}
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

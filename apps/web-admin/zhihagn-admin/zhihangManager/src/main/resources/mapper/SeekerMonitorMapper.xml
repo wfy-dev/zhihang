@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.SeekerMonitorMapper">
+
+    <select id="selectMonitorPage" resultType="gzu.org.zhihangmanager.domain.SysUser">
+        SELECT
+            u.user_id, u.username, u.phone, u.email, u.status, u.role_type, u.created_at,
+            p.real_name AS realName,
+            p.school AS school,
+            p.desired_job_title AS desiredJobTitle,
+            p.current_status AS currentStatus
+        FROM users u
+        LEFT JOIN job_seeker_profiles p ON u.user_id = p.user_id
+        <if test="query.activityLevel != null and query.activityLevel != ''">
+            LEFT JOIN (
+                SELECT user_id, COUNT(*) AS behavior_count
+                FROM user_behavior_logs
+                WHERE action_time >= NOW() - INTERVAL '14 days'
+                GROUP BY user_id
+            ) b ON u.user_id = b.user_id
+        </if>
+        <where>
+            u.role_type = 'job_seeker' AND (u.status != 'deleted' OR u.status IS NULL)
+            <if test="query.username != null and query.username != ''">
+                AND (u.username ILIKE '%' || #{query.username} || '%' OR p.real_name ILIKE '%' || #{query.username} || '%')
+            </if>
+            <if test="query.school != null and query.school != ''">
+                AND p.school ILIKE '%' || #{query.school} || '%'
+            </if>
+            <if test="query.education != null and query.education != ''">
+                AND p.education = #{query.education}
+            </if>
+            <if test="query.status != null and query.status != ''">
+                AND u.status = #{query.status}
+            </if>
+            <if test="query.startTime != null">
+                AND u.created_at &gt;= #{query.startTime}
+            </if>
+            <if test="query.endTime != null">
+                AND u.created_at &lt;= #{query.endTime}
+            </if>
+            <if test="query.activityLevel == 'high'">
+                AND COALESCE(b.behavior_count, 0) &gt; 5
+            </if>
+            <if test="query.activityLevel == 'medium'">
+                AND COALESCE(b.behavior_count, 0) BETWEEN 1 AND 5
+            </if>
+            <if test="query.activityLevel == 'low'">
+                AND COALESCE(b.behavior_count, 0) = 0
+            </if>
+        </where>
+        ORDER BY u.created_at DESC
+    </select>
+
+    <update id="hangActiveApplicationsByUserId">
+        UPDATE applications
+        SET status = 'withdrawn'
+        WHERE user_id = #{userId} AND status IN ('applied', 'viewed', 'screening', 'interview', 'offer')
+    </update>
+
+    <update id="pauseInterviewSessionsByUserId">
+        UPDATE interview_sessions
+        SET status = 'paused'
+        WHERE user_id = #{userId} AND status IN ('pending', 'in_progress')
+    </update>
+</mapper>

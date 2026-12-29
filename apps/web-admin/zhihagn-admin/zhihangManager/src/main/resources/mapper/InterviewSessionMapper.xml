@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.InterviewSessionMapper">
+    
+    <resultMap id="InterviewSessionVOMap" type="gzu.org.zhihangmanager.controller.admin.vo.InterviewSessionVO">
+        <id property="sessionId" column="session_id"/>
+        <result property="candidateName" column="candidate_name"/>
+        <result property="jobTitle" column="job_title"/>
+        <result property="aiScore" column="ai_score"/>
+        <result property="hrScore" column="hr_score"/>
+        <result property="deviation" column="deviation"/>
+        <result property="annotationStatus" column="annotation_status"/>
+        <result property="interviewTime" column="interview_time"/>
+    </resultMap>
+    
+    <select id="selectSessionsWithScores" resultMap="InterviewSessionVOMap">
+        SELECT
+            s.session_id,
+            u.username AS candidate_name,
+            j.title AS job_title,
+            s.total_score AS ai_score,
+            (SELECT AVG(a.quality_score) 
+             FROM annotations a 
+             INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+             WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+            ) AS hr_score,
+            ABS(s.total_score - (
+                SELECT AVG(a.quality_score) 
+                FROM annotations a 
+                INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+                WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+            )) AS deviation,
+            CASE 
+                WHEN EXISTS (
+                    SELECT 1 FROM annotations a 
+                    INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+                    WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+                ) THEN 'completed'
+                ELSE 'pending'
+            END AS annotation_status,
+            s.start_time AS interview_time
+        FROM interview_sessions s
+        LEFT JOIN users u ON s.user_id = u.user_id
+        LEFT JOIN job_interview_templates t ON s.hr_template_id = t.template_id
+        LEFT JOIN jobs j ON t.job_id = j.job_id
+        WHERE s.deleted_at IS NULL
+          AND s.status = 'completed'
+        <if test="startTime != null">
+          AND s.start_time &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+          AND s.start_time &lt;= #{endTime}
+        </if>
+        <if test="annotationStatus == 'pending'">
+          AND NOT EXISTS (
+              SELECT 1 FROM annotations a 
+              INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+              WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+          )
+        </if>
+        <if test="annotationStatus == 'completed'">
+          AND EXISTS (
+              SELECT 1 FROM annotations a 
+              INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+              WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+          )
+        </if>
+        ORDER BY s.start_time DESC
+    </select>
+    
+    <select id="getSessionDetail" resultMap="InterviewSessionVOMap">
+        SELECT
+            s.session_id,
+            COALESCE(u.username, u.phone, 'Unknown') AS candidate_name,
+            COALESCE(j.title, '未指定岗位') AS job_title,
+            COALESCE(s.total_score, 0) AS ai_score,
+            (SELECT AVG(a.quality_score) 
+             FROM annotations a 
+             INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+             WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+            ) AS hr_score,
+            CASE 
+                WHEN EXISTS (
+                    SELECT 1 FROM annotations a 
+                    INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+                    WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+                ) THEN ABS(COALESCE(s.total_score, 0) - (
+                    SELECT AVG(a.quality_score) 
+                    FROM annotations a 
+                    INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+                    WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+                ))
+                ELSE NULL
+            END AS deviation,
+            CASE 
+                WHEN EXISTS (
+                    SELECT 1 FROM annotations a 
+                    INNER JOIN qa_records q ON a.qa_id = q.qa_id 
+                    WHERE q.session_id = s.session_id AND a.is_assigned_annotation = true
+                ) THEN 'completed'
+                ELSE 'pending'
+            END AS annotation_status,
+            s.start_time AS interview_time,
+            COALESCE(s.duration_minutes, 0) AS duration,
+            COALESCE(s.interviewer_name, 'AI面试官') AS interviewer,
+            s.status AS result,
+            '已完成面试' AS summary
+        FROM interview_sessions s
+        LEFT JOIN users u ON s.user_id = u.user_id
+        LEFT JOIN job_interview_templates t ON s.hr_template_id = t.template_id
+        LEFT JOIN jobs j ON t.job_id = j.job_id
+        WHERE s.deleted_at IS NULL
+          AND s.session_id = #{sessionId}
+    </select>
+    
+</mapper>

@@ -1,0 +1,105 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-7.4.3, pluggy-1.6.0 -- D:\Python\python3.11\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26200-SP0', 'Packages': {'pytest': '7.4.3', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'html': '4.1.1', 'metadata': '3.1.1'}, 'JAVA_HOME': 'D:\\Java\\JDK21'}
+rootdir: D:\课程\2025_2026\私有云\zhihang\tests\api
+configfile: pytest.ini
+plugins: anyio-4.13.0, html-4.1.1, metadata-3.1.1
+collecting ... collected 13 items
+
+test_auth.py::TestUserRegistration::test_register_with_valid_data FAILED [  7%]
+test_auth.py::TestUserRegistration::test_register_duplicate_username FAILED [ 15%]
+test_auth.py::TestUserRegistration::test_register_weak_password PASSED   [ 23%]
+test_auth.py::TestUserRegistration::test_register_missing_required_fields PASSED [ 30%]
+test_auth.py::TestUserLogin::test_login_with_valid_credentials FAILED    [ 38%]
+test_auth.py::TestUserLogin::test_login_with_wrong_password PASSED       [ 46%]
+test_auth.py::TestUserLogin::test_login_with_nonexistent_user PASSED     [ 53%]
+test_auth.py::TestUserLogin::test_login_response_contains_token FAILED   [ 61%]
+test_auth.py::TestTokenValidation::test_access_protected_endpoint_with_valid_token FAILED [ 69%]
+test_auth.py::TestTokenValidation::test_access_protected_endpoint_without_token FAILED [ 76%]
+test_auth.py::TestTokenValidation::test_access_protected_endpoint_with_invalid_token FAILED [ 84%]
+test_auth.py::TestUserRolePermission::test_jobseeker_cannot_access_hr_endpoint FAILED [ 92%]
+test_auth.py::TestUserRolePermission::test_hr_cannot_access_admin_endpoint FAILED [100%]
+
+================================== FAILURES ===================================
+_____________ TestUserRegistration.test_register_with_valid_data ______________
+test_auth.py:32: in test_register_with_valid_data
+    response = auth_helper.register(
+utils.py:143: in register
+    response = self.client.post(
+utils.py:81: in post
+    return self.request("POST", endpoint, **kwargs)
+utils.py:65: in request
+    raise AssertionError(
+E   AssertionError: Expected status 200, got 201. Response: {"access_token":"eyJ1aWQiOjEwMzE5LCJ1c2VybmFtZSI6InRlc3RfdXNlcl8xNzgyMDQwNDE1Iiwicm9sZV90eXBlIjoiam9iX3NlZWtlciIsImlhdCI6MTc4MjA0MDQxNiwiZXhwIjoxNzgyNjQ1MjE2fQ.wNivkE1N9ONDXVFpeSCYNFNfkZLzuxayzjlEBjBCiAE","token_type":"bearer","expires_in":604800,"user":{"user_id":10319,"username":"test_user_1782040415","phone":"13882040415","email":null,"role_type":"job_seeker"}}
+____________ TestUserRegistration.test_register_duplicate_username ____________
+test_auth.py:49: in test_register_duplicate_username
+    auth_helper.register(username=username, password=password)
+utils.py:143: in register
+    response = self.client.post(
+utils.py:81: in post
+    return self.request("POST", endpoint, **kwargs)
+utils.py:65: in request
+    raise AssertionError(
+E   AssertionError: Expected status 200, got 400. Response: {"detail":"注册时请至少填写邮箱或手机号。"}
+_______________ TestUserLogin.test_login_with_valid_credentials _______________
+test_auth.py:90: in test_login_with_valid_credentials
+    token = auth_helper.login(
+utils.py:119: in login
+    raise AssertionError(f"Login successful but no token returned. Response: {data}")
+E   AssertionError: Login successful but no token returned. Response: {'access_token': 'eyJ1aWQiOjEwMzE3LCJ1c2VybmFtZSI6InRlc3RfdXNlciIsInJvbGVfdHlwZSI6ImpvYl9zZWVrZXIiLCJpYXQiOjE3ODIwNDA0MTYsImV4cCI6MTc4MjY0NTIxNn0.nMDr4J4NqwzjnfK5jyV9dfLEkzmmmgMTWz2DUT4E920', 'token_type': 'bearer', 'expires_in': 604800, 'user': {'user_id': 10317, 'username': 'test_user', 'phone': '13800138000', 'email': None, 'role_type': 'job_seeker'}}
+______________ TestUserLogin.test_login_response_contains_token _______________
+test_auth.py:135: in test_login_response_contains_token
+    token = auth_helper.login(
+utils.py:119: in login
+    raise AssertionError(f"Login successful but no token returned. Response: {data}")
+E   AssertionError: Login successful but no token returned. Response: {'access_token': 'eyJ1aWQiOjEwMzE3LCJ1c2VybmFtZSI6InRlc3RfdXNlciIsInJvbGVfdHlwZSI6ImpvYl9zZWVrZXIiLCJpYXQiOjE3ODIwNDA0MTcsImV4cCI6MTc4MjY0NTIxN30.zj5unDBUeng3D7tMYirrhl4EX0_Lkz8VOYR0WIcpGVw', 'token_type': 'bearer', 'expires_in': 604800, 'user': {'user_id': 10317, 'username': 'test_user', 'phone': '13800138000', 'email': None, 'role_type': 'job_seeker'}}
+_____ TestTokenValidation.test_access_protected_endpoint_with_valid_token _____
+test_auth.py:151: in test_access_protected_endpoint_with_valid_token
+    token = auth_helper.login(
+utils.py:119: in login
+    raise AssertionError(f"Login successful but no token returned. Response: {data}")
+E   AssertionError: Login successful but no token returned. Response: {'access_token': 'eyJ1aWQiOjEwMzE3LCJ1c2VybmFtZSI6InRlc3RfdXNlciIsInJvbGVfdHlwZSI6ImpvYl9zZWVrZXIiLCJpYXQiOjE3ODIwNDA0MTcsImV4cCI6MTc4MjY0NTIxN30.zj5unDBUeng3D7tMYirrhl4EX0_Lkz8VOYR0WIcpGVw', 'token_type': 'bearer', 'expires_in': 604800, 'user': {'user_id': 10317, 'username': 'test_user', 'phone': '13800138000', 'email': None, 'role_type': 'job_seeker'}}
+______ TestTokenValidation.test_access_protected_endpoint_without_token _______
+test_auth.py:168: in test_access_protected_endpoint_without_token
+    with pytest.raises(AssertionError) as exc_info:
+E   Failed: DID NOT RAISE <class 'AssertionError'>
+____ TestTokenValidation.test_access_protected_endpoint_with_invalid_token ____
+test_auth.py:178: in test_access_protected_endpoint_with_invalid_token
+    with pytest.raises(AssertionError) as exc_info:
+E   Failed: DID NOT RAISE <class 'AssertionError'>
+_______ TestUserRolePermission.test_jobseeker_cannot_access_hr_endpoint _______
+test_auth.py:192: in test_jobseeker_cannot_access_hr_endpoint
+    auth_helper.login(
+utils.py:119: in login
+    raise AssertionError(f"Login successful but no token returned. Response: {data}")
+E   AssertionError: Login successful but no token returned. Response: {'access_token': 'eyJ1aWQiOjEwMzE3LCJ1c2VybmFtZSI6InRlc3RfdXNlciIsInJvbGVfdHlwZSI6ImpvYl9zZWVrZXIiLCJpYXQiOjE3ODIwNDA0MTcsImV4cCI6MTc4MjY0NTIxN30.zj5unDBUeng3D7tMYirrhl4EX0_Lkz8VOYR0WIcpGVw', 'token_type': 'bearer', 'expires_in': 604800, 'user': {'user_id': 10317, 'username': 'test_user', 'phone': '13800138000', 'email': None, 'role_type': 'job_seeker'}}
+_________ TestUserRolePermission.test_hr_cannot_access_admin_endpoint _________
+test_auth.py:208: in test_hr_cannot_access_admin_endpoint
+    auth_helper.login(
+utils.py:119: in login
+    raise AssertionError(f"Login successful but no token returned. Response: {data}")
+E   AssertionError: Login successful but no token returned. Response: {'access_token': 'eyJ1aWQiOjEwMzE4LCJ1c2VybmFtZSI6ImhyX3VzZXIiLCJyb2xlX3R5cGUiOiJqb2Jfc2Vla2VyIiwiaWF0IjoxNzgyMDQwNDE4LCJleHAiOjE3ODI2NDUyMTh9.3q0xa_MW5DGUKjjKI2TAB5seF7HTVZFuJAqOvZDbxtk', 'token_type': 'bearer', 'expires_in': 604800, 'user': {'user_id': 10318, 'username': 'hr_user', 'phone': '13900139000', 'email': None, 'role_type': 'job_seeker'}}
+============================== warnings summary ===============================
+..\..\..\..\..\..\Python\python3.11\Lib\site-packages\_pytest\config\__init__.py:1373
+  D:\Python\python3.11\Lib\site-packages\_pytest\config\__init__.py:1373: PytestConfigWarning: Unknown config option: html_path
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+..\..\..\..\..\..\Python\python3.11\Lib\site-packages\_pytest\config\__init__.py:1373
+  D:\Python\python3.11\Lib\site-packages\_pytest\config\__init__.py:1373: PytestConfigWarning: Unknown config option: self-contained-html
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED test_auth.py::TestUserRegistration::test_register_with_valid_data - As...
+FAILED test_auth.py::TestUserRegistration::test_register_duplicate_username
+FAILED test_auth.py::TestUserLogin::test_login_with_valid_credentials - Asser...
+FAILED test_auth.py::TestUserLogin::test_login_response_contains_token - Asse...
+FAILED test_auth.py::TestTokenValidation::test_access_protected_endpoint_with_valid_token
+FAILED test_auth.py::TestTokenValidation::test_access_protected_endpoint_without_token
+FAILED test_auth.py::TestTokenValidation::test_access_protected_endpoint_with_invalid_token
+FAILED test_auth.py::TestUserRolePermission::test_jobseeker_cannot_access_hr_endpoint
+FAILED test_auth.py::TestUserRolePermission::test_hr_cannot_access_admin_endpoint
+=================== 9 failed, 4 passed, 2 warnings in 2.77s ===================

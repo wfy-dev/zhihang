@@ -1,0 +1,85 @@
+version: '1.0'
+name: zhihang-cicd
+displayName: 职航项目自动部署
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix:
+        - master
+        - main
+stages:
+  - name: build-and-deploy
+    displayName: 构建镜像并部署
+    strategy: naturally
+    trigger: auto
+    executor: []
+    steps:
+      - step: shell@agent
+        name: build_push
+        displayName: 构建并推送镜像
+        hostGroupID: gitee-go
+        script: |
+          echo "==== 开始登录阿里云镜像仓库 ===="
+          docker login --username $ALIYUN_REGISTRY_USER --password $ALIYUN_REGISTRY_PASSWORD $ALIYUN_REGISTRY_URL
+          
+          IMAGE_TAG=$(echo $GIT_COMMIT | cut -c 1-8)
+          if [ -z "$IMAGE_TAG" ]; then IMAGE_TAG="latest"; fi
+          
+          SERVICES=(
+            "api-gateway=."
+            "interview-backend=apps/zhihang-agent-interview/interview-backend"
+            "zhihang-manager=apps/web-admin/zhihagn-admin/zhihangManager"
+            "web-jobseeker=apps/web-jobseeker"
+            "web-hr=apps/web-hr"
+            "zhihang-admin-ui=apps/web-admin/zhihagn-admin/zhihang-admin"
+            "interview-frontend=apps/zhihang-agent-interview/interview-frontend"
+          )
+          
+          for item in "${SERVICES[@]}"; do
+            SERVICE="${item%%=*}"
+            CONTEXT_DIR="${item##*=}"
+            DOCKERFILE="$CONTEXT_DIR/Dockerfile"
+            if [ "$SERVICE" = "api-gateway" ]; then
+              DOCKERFILE="apps/api-gateway/Dockerfile"
+            fi
+            
+            IMAGE_NAME="$ALIYUN_REGISTRY_URL/zhihang-wfy/zhihang"
+            
+            echo "==== 正在构建: $SERVICE ===="
+            docker build -t $IMAGE_NAME:$SERVICE-$IMAGE_TAG -t $IMAGE_NAME:$SERVICE-latest -f $DOCKERFILE $CONTEXT_DIR
+            
+            echo "==== 推送镜像: $SERVICE ===="
+            docker push $IMAGE_NAME:$SERVICE-$IMAGE_TAG
+            docker push $IMAGE_NAME:$SERVICE-latest
+          done
+
+      - step: shell@agent
+        name: ssh_deploy
+        displayName: 远程登录服务器部署
+        hostGroupID: gitee-go
+        script: |
+          echo "==== 准备 SSH 密钥 ===="
+          mkdir -p ~/.ssh
+          echo "$DEPLOY_SERVER_SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          
+          # 注意：您的服务器 SSH 端口是 2222
+          PORT=2222
+          ssh-keyscan -H -p $PORT $DEPLOY_SERVER_IP >> ~/.ssh/known_hosts
+          
+          echo "==== 正在远程登录服务器执行部署指令 ===="
+          ssh -i ~/.ssh/id_rsa -p $PORT $DEPLOY_SERVER_USER@$DEPLOY_SERVER_IP "
+            mkdir -p /opt/zhihang
+            cd /opt/zhihang
+            
+            echo '=> 拉取最新镜像...'
+            docker-compose pull
+            
+            echo '=> 重启容器...'
+            docker-compose up -d
+            
+            echo '=> 清理旧镜像释放空间...'
+            docker image prune -f
+            echo '部署成功！'
+          "

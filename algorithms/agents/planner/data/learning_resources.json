@@ -1,0 +1,154 @@
+{
+  "professional_skill": [
+    {
+      "id": "res_py_001",
+      "title": "Python高级编程技巧",
+      "type": "course",
+      "tags": ["Python", "高级特性", "装饰器", "生成器"],
+      "difficulty": "advanced",
+      "estimated_hours": 20,
+      "description": "深入学习Python高级特性，掌握装饰器、生成器、上下文管理器等高级用法",
+      "url": "https://example.com/python-advanced"
+    },
+    {
+      "id": "res_py_002",
+      "title": "Django框架实战",
+      "type": "course",
+      "tags": ["Django", "Web开发", "ORM", "REST API"],
+      "difficulty": "intermediate",
+      "estimated_hours": 30,
+      "description": "从零开始学习Django框架，构建完整的Web应用",
+      "url": "https://example.com/django-course"
+    },
+    {
+      "id": "res_db_001",
+      "title": "MySQL性能优化指南",
+      "type": "course",
+      "tags": ["MySQL", "数据库", "性能优化", "索引"],
+      "difficulty": "advanced",
+      "estimated_hours": 15,
+      "description": "深入理解MySQL索引原理、查询优化和事务处理",
+      "url": "https://example.com/mysql-optimization"
+    }
+  ],
+  "project_experience": [
+    {
+      "id": "res_proj_001",
+      "title": "高并发秒杀系统实战",
+      "type": "project",
+      "tags": ["高并发", "Redis", "消息队列", "系统设计"],
+      "difficulty": "advanced",
+      "estimated_hours": 40,
+      "description": "从零搭建一个完整的高并发秒杀系统，涵盖架构设计、缓存策略、限流降级等核心技术",
+      "url": "https://github.com/example/seckill"
+    },
+    {
+      "id": "res_proj_002",
+      "title": "电商平台项目",
+      "type": "project",
+      "tags": ["电商", "微服务", "分布式", "Spring Cloud"],
+      "difficulty": "advanced",
+      "estimated_hours": 50,
+      "description": "基于微服务架构的完整电商平台，包含商品、订单、支付等核心模块",
+      "url": "https://github.com/example/ecommerce"
+    },
+    {
+      "id": "res_proj_003",
+      "title": "博客系统开发",
+      "type": "project",
+      "tags": ["博客", "CRUD", "认证授权", "前端"],
+      "difficulty": "beginner",
+      "estimated_hours": 20,
+      "description": "适合初学者的完整博客系统项目，涵盖前后端开发",
+      "url": "https://github.com/example/blog"
+    }
+  ],
+  "communication": [
+    {
+      "id": "res_comm_001",
+      "title": "STAR法则面试训练",
+      "type": "exercise",
+      "tags": ["面试技巧", "STAR法则", "表达训练"],
+      "difficulty": "beginner",
+      "estimated_hours": 10,
+      "description": "通过STAR法则练习结构化表达，提升面试表现",
+      "url": "https://example.com/star-method"
+    },
+    {
+      "id": "res_comm_002",
+      "title": "技术演讲技巧",
+      "type": "course",
+      "tags": ["演讲", "沟通", "技术分享"],
+      "difficulty": "intermediate",
+      "estimated_hours": 8,
+      "description": "学习如何进行有效的技术演讲和分享",
+      "url": "https://example.com/tech-presentation"
+    }
+  ],
+  "learning_ability": [
+    {
+      "id": "res_learn_001",
+      "title": "系统设计入门",
+      "type": "course",
+      "tags": ["系统设计", "架构", " scalability"],
+      "difficulty": "intermediate",
+      "estimated_hours": 25,
+      "description": "学习系统设计的基本原则和常见模式",
+      "url": "https://example.com/system-design"
+    },
+    {
+      "id": "res_learn_002",
+      "title": "算法与数据结构",
+      "type": "course",
+      "tags": ["算法", "数据结构", "LeetCode"],
+      "difficulty": "intermediate",
+      "estimated_hours": 40,
+      "description": "系统学习算法与数据结构，提升编程能力",
+      "url": "https://example.com/algorithms"
+    }
+  ],
+  "pressure_resistance": [
+    {
+      "id": "res_pressure_001",
+      "title": "限时编程挑战",
+      "type": "exercise",
+      "tags": ["编程挑战", "时间管理", "压力训练"],
+      "difficulty": "intermediate",
+      "estimated_hours": 15,
+      "description": "通过限时编程任务提升抗压能力和时间管理技巧",
+      "url": "https://example.com/coding-challenge"
+    },
+    {
+      "id": "res_pressure_002",
+      "title": "模拟面试平台",
+      "type": "exercise",
+      "tags": ["模拟面试", "压力测试", "反馈"],
+      "difficulty": "intermediate",
+      "estimated_hours": 10,
+      "description": "在模拟面试环境中锻炼心理素质",
+      "url": "https://example.com/mock-interview"
+    }
+  ],
+  "career_fit": [
+    {
+      "id": "res_career_001",
+      "title": "职业规划指南",
+      "type": "course",
+      "tags": ["职业规划", "个人品牌", "发展路径"],
+      "difficulty": "beginner",
+      "estimated_hours": 12,
+      "description": "帮助你明确职业方向，制定发展规划",
+      "url": "https://example.com/career-planning"
+    },
+    {
+      "id": "res_career_002",
+      "title": "技术人成长之路",
+      "type": "course",
+      "tags": ["职业发展", "技能树", "晋升"],
+      "difficulty": "beginner",
+      "estimated_hours": 10,
+      "description": "了解技术人的职业发展路径和成长策略",
+      "url": "https://example.com/tech-career"
+    }
+  ]
+}

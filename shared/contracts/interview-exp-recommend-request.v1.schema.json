@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhihang.dev/contracts/interview-exp-recommend-request.v1.schema.json",
+  "title": "Interview Experience Recommendation Request V1",
+  "type": "object",
+  "required": [
+    "user_id",
+    "target_job_title"
+  ],
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_job_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_job_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": []
+    },
+    "weakness_dimensions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/abilityDimension"
+      },
+      "default": []
+    },
+    "dimension_gap_scores": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/abilityDimension"
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "user_skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": []
+    },
+    "exclude_exp_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": []
+    },
+    "top_n": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 10
+    },
+    "include_debug": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "abilityDimension": {
+      "type": "string",
+      "enum": [
+        "professional_skill",
+        "project_experience",
+        "communication",
+        "learning_ability",
+        "pressure_resistance",
+        "career_fit"
+      ]
+    }
+  }
+}

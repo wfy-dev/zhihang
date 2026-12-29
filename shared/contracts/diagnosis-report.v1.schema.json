@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhihang.dev/contracts/diagnosis-report.v1.schema.json",
+  "title": "Diagnosis Report V1",
+  "type": "object",
+  "required": [
+    "report_id",
+    "session_id",
+    "user_id",
+    "generated_at",
+    "overall_score",
+    "dimension_scores",
+    "top_gap_dimensions",
+    "improvement_suggestions"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "user_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "overall_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "dimension_scores": {
+      "type": "object",
+      "required": [
+        "professional_skill",
+        "project_experience",
+        "communication",
+        "learning_ability",
+        "pressure_resistance"
+      ],
+      "properties": {
+        "professional_skill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "project_experience": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "communication": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "learning_ability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pressure_resistance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "top_gap_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "professional_skill",
+          "project_experience",
+          "communication",
+          "learning_ability",
+          "pressure_resistance",
+          "career_fit"
+        ]
+      },
+      "minItems": 1
+    },
+    "gap_details": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gapDetail"
+      },
+      "default": []
+    },
+    "improvement_suggestions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/suggestion"
+      }
+    },
+    "updated_profile": {
+      "type": "object",
+      "description": "诊断后输出的用户画像增量（可选）",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "gapDetail": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "current_score",
+        "expected_score",
+        "gap_score"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "professional_skill",
+            "project_experience",
+            "communication",
+            "learning_ability",
+            "pressure_resistance",
+            "career_fit"
+          ]
+        },
+        "current_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "expected_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "gap_score": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggestion": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "title",
+        "action_items"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "professional_skill",
+            "project_experience",
+            "communication",
+            "learning_ability",
+            "pressure_resistance",
+            "career_fit"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

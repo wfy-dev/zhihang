@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>职航产品页与三端 UI 预览</title>
+    <style>
+      :root {
+        --brand: #2563ff;
+        --brand-deep: #1746c7;
+        --cyan: #00b8a9;
+        --amber: #f4a629;
+        --ink: #13213a;
+        --muted: #63718c;
+        --soft: #eef5ff;
+        --line: rgba(37, 99, 255, 0.14);
+        --white: #fff;
+        --shadow: 0 30px 82px rgba(31, 59, 104, 0.14);
+        --radius: 22px;
+        --font:
+          "Alibaba PuHuiTi 3.0", "MiSans", "HarmonyOS Sans SC", "PingFang SC", -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --display:
+          "Alimama DongFangDaKai", "TsangerYuYangT W05", "Source Han Serif SC",
+          "Noto Serif CJK SC", "Songti SC", "STSong", "PingFang SC", serif;
+        --display-gradient: linear-gradient(128deg, #0d1b36 0%, #1746c7 48%, #009a8f 100%);
+        --display-gradient-light: linear-gradient(124deg, #ffffff 0%, #dff6ff 54%, #9be8df 100%);
+        --display-shadow: 0 18px 38px rgba(23, 70, 199, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.55;
+        letter-spacing: 0;
+        background:
+          radial-gradient(circle at 78% 8%, rgba(0, 184, 169, 0.16), transparent 30%),
+          radial-gradient(circle at 12% 18%, rgba(37, 99, 255, 0.14), transparent 34%),
+          linear-gradient(180deg, #f8fbff 0%, #eef5ff 48%, #ffffff 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(90deg, rgba(37, 99, 255, 0.055) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(37, 99, 255, 0.045) 1px, transparent 1px);
+        background-size: 86px 86px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 78%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      select,
+      input {
+        font: inherit;
+      }
+
+      .logo-img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(37, 99, 255, 0.14);
+      }
+
+      .product-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 24px;
+        min-height: 76px;
+        padding: 14px clamp(18px, 4.6vw, 66px);
+        border-bottom: 1px solid rgba(37, 99, 255, 0.12);
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(22px);
+      }
+
+      .brand-lockup,
+      .preview-footer span:first-child,
+      .mini-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand-lockup span {
+        display: grid;
+        gap: 3px;
+      }
+
+      .brand-lockup strong {
+        color: var(--ink);
+        font-size: 22px;
+        line-height: 1;
+        font-weight: 900;
+      }
+
+      .brand-lockup small {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .product-nav {
+        display: flex;
+        justify-content: center;
+        gap: clamp(14px, 2.2vw, 30px);
+        min-width: 0;
+        color: #56657f;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .product-nav span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        white-space: nowrap;
+        color: #52627d;
+      }
+
+      .header-entry,
+      .hero-entry {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      select {
+        height: 42px;
+        border: 1px solid rgba(37, 99, 255, 0.18);
+        border-radius: 12px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 0 36px 0 13px;
+        font-size: 13px;
+        font-weight: 800;
+        outline: none;
+      }
+
+      .entry-button,
+      .primary-action,
+      .login-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        border: 0;
+        border-radius: 12px;
+        padding: 0 18px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--cyan) 100%);
+        box-shadow: 0 16px 34px rgba(37, 99, 255, 0.22);
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .hero-section {
+        display: grid;
+        grid-template-columns: minmax(0, 0.94fr) minmax(420px, 1.06fr);
+        gap: clamp(30px, 5vw, 78px);
+        align-items: center;
+        min-height: calc(100vh - 76px);
+        padding: clamp(52px, 7vw, 96px) clamp(18px, 6vw, 76px) clamp(58px, 6vw, 84px);
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 22px;
+        max-width: 760px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--brand-deep);
+        font-size: 12px;
+        font-weight: 950;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--display);
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        font-size: clamp(38px, 4vw, 52px);
+        line-height: 1.14;
+        text-wrap: balance;
+        background: var(--display-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: var(--display-shadow);
+      }
+
+      h1::after {
+        content: "";
+        display: block;
+        width: clamp(96px, 17vw, 176px);
+        height: 6px;
+        margin-top: 20px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--brand) 0%, var(--cyan) 68%, rgba(0, 184, 169, 0) 100%);
+        box-shadow: 0 10px 24px rgba(37, 99, 255, 0.18);
+      }
+
+      h2 {
+        font-size: clamp(36px, 5.4vw, 64px);
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .hero-lede {
+        max-width: 650px;
+        font-size: clamp(16px, 2vw, 20px);
+        line-height: 1.78;
+      }
+
+      .hero-entry {
+        width: min(620px, 100%);
+        flex-wrap: wrap;
+        padding: 10px;
+        border: 1px solid rgba(37, 99, 255, 0.14);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.76);
+        box-shadow: 0 24px 62px rgba(31, 59, 104, 0.12);
+      }
+
+      .role-picker {
+        display: grid;
+        grid-template-columns: auto minmax(150px, 1fr);
+        align-items: center;
+        gap: 10px;
+        flex: 1 1 260px;
+        min-height: 46px;
+        padding: 0 8px;
+      }
+
+      .role-picker label {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .role-picker select {
+        width: 100%;
+        background: #f8fbff;
+      }
+
+      .primary-action {
+        flex: 0 0 auto;
+        min-height: 48px;
+        padding: 0 22px;
+      }
+
+      .hero-proof {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: min(620px, 100%);
+        border: 1px solid rgba(37, 99, 255, 0.13);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.62);
+        overflow: hidden;
+      }
+
+      .hero-proof span {
+        display: grid;
+        gap: 5px;
+        min-height: 86px;
+        padding: 16px;
+        place-content: center;
+        color: var(--muted);
+        border-right: 1px solid rgba(37, 99, 255, 0.1);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .hero-proof span:last-child {
+        border-right: 0;
+      }
+
+      .hero-proof strong {
+        color: var(--brand-deep);
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .hero-visual,
+      .story-visual {
+        position: relative;
+        min-height: 560px;
+        border: 1px solid rgba(37, 99, 255, 0.12);
+        border-radius: 30px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(239, 247, 255, 0.78)),
+          radial-gradient(circle at 70% 18%, rgba(0, 184, 169, 0.14), transparent 34%);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero-visual::before,
+      .story-visual::before {
+        content: "";
+        position: absolute;
+        inset: 28px;
+        border: 1px dashed rgba(37, 99, 255, 0.28);
+        border-radius: 24px;
+        background:
+          linear-gradient(90deg, rgba(37, 99, 255, 0.055) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(37, 99, 255, 0.045) 1px, transparent 1px);
+        background-size: 42px 42px;
+      }
+
+      .visual-frame {
+        position: absolute;
+        inset: 28px;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 12px;
+        padding: 34px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .visual-frame img,
+      .placeholder-board img {
+        width: 62px;
+        height: 62px;
+        object-fit: contain;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 14px 34px rgba(37, 99, 255, 0.16);
+      }
+
+      .visual-frame strong {
+        color: var(--ink);
+        font-size: 24px;
+      }
+
+      .visual-frame span {
+        max-width: 360px;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.6;
+      }
+
+      .story-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.88fr) minmax(420px, 1.12fr);
+        gap: clamp(34px, 6vw, 90px);
+        align-items: center;
+        min-height: 92vh;
+        padding: clamp(64px, 8vw, 104px) clamp(18px, 6vw, 76px);
+        background: #fff;
+      }
+
+      .story-panel.reverse {
+        grid-template-columns: minmax(420px, 1.12fr) minmax(0, 0.88fr);
+        background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+      }
+
+      .story-panel.reverse .story-copy {
+        grid-column: 2;
+      }
+
+      .story-panel.reverse .story-visual {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .story-copy {
+        display: grid;
+        gap: 16px;
+      }
+
+      .story-copy p,
+      .role-copy p,
+      .trust-copy p,
+      .section-heading p,
+      .capability-grid p {
+        font-size: 17px;
+        line-height: 1.78;
+      }
+
+      .story-visual {
+        position: sticky;
+        top: 106px;
+        min-height: 510px;
+      }
+
+      .placeholder-board {
+        position: absolute;
+        inset: 30px;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 12px;
+        color: var(--muted);
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .flow-stack {
+        position: absolute;
+        inset: 30px;
+        display: grid;
+        gap: 14px;
+        align-content: center;
+      }
+
+      .flow-stack span {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 82px;
+        padding: 0 22px;
+        border: 1px solid rgba(37, 99, 255, 0.13);
+        border-radius: 18px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 12px 30px rgba(37, 99, 255, 0.08);
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .role-section {
+        display: grid;
+        grid-template-columns: minmax(300px, 0.84fr) minmax(0, 1.16fr);
+        gap: clamp(30px, 6vw, 88px);
+        align-items: stretch;
+        padding: clamp(68px, 8vw, 108px) clamp(18px, 6vw, 76px);
+        background: linear-gradient(135deg, #eef5ff 0%, #ffffff 54%, #eefcf9 100%);
+      }
+
+      .role-copy {
+        display: grid;
+        align-content: center;
+        gap: 16px;
+        min-height: 340px;
+      }
+
+      .role-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .role-list a {
+        display: grid;
+        grid-template-columns: 58px 1fr auto;
+        align-items: center;
+        gap: 18px;
+        min-height: 104px;
+        border: 1px solid rgba(37, 99, 255, 0.14);
+        border-radius: 20px;
+        padding: 18px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.74);
+        box-shadow: 0 18px 42px rgba(31, 59, 104, 0.08);
+      }
+
+      .role-icon {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--cyan) 100%);
+        font-weight: 950;
+      }
+
+      .role-list span {
+        display: grid;
+        gap: 6px;
+      }
+
+      .role-list strong {
+        font-size: 20px;
+      }
+
+      .role-list small {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .role-list b {
+        color: var(--brand-deep);
+        font-size: 13px;
+      }
+
+      .capability-section,
+      .login-preview-section,
+      .workspace-preview-section {
+        padding: clamp(68px, 8vw, 108px) clamp(18px, 6vw, 76px);
+        background: #fff;
+      }
+
+      .section-heading {
+        display: grid;
+        gap: 12px;
+        max-width: 900px;
+        margin-bottom: 30px;
+      }
+
+      .capability-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .capability-grid article {
+        min-height: 248px;
+        padding: 28px;
+        border: 1px solid rgba(37, 99, 255, 0.13);
+        border-radius: 22px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 255, 0.86)),
+          #fff;
+        box-shadow: 0 18px 44px rgba(31, 59, 104, 0.09);
+      }
+
+      .capability-grid i {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 26px;
+        border-radius: 15px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--cyan) 100%);
+        font-style: normal;
+        font-weight: 950;
+      }
+
+      .capability-grid h3 {
+        margin-bottom: 10px;
+        font-size: 24px;
+      }
+
+      .login-preview-section {
+        background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+      }
+
+      .login-preview-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .login-mock {
+        min-height: 580px;
+        border: 1px solid rgba(37, 99, 255, 0.14);
+        border-radius: 26px;
+        background:
+          radial-gradient(circle at 82% 10%, rgba(0, 184, 169, 0.13), transparent 30%),
+          linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
+        box-shadow: 0 22px 58px rgba(31, 59, 104, 0.12);
+        overflow: hidden;
+      }
+
+      .login-mock-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 74px;
+        padding: 0 22px;
+        border-bottom: 1px solid rgba(37, 99, 255, 0.12);
+      }
+
+      .mini-brand strong {
+        display: block;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+
+      .mini-brand small {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .login-mock-body {
+        display: grid;
+        gap: 22px;
+        padding: 28px 24px;
+      }
+
+      .login-mock-body h3 {
+        font-size: 34px;
+        line-height: 1.08;
+      }
+
+      .login-visual-card {
+        display: grid;
+        gap: 12px;
+        min-height: 150px;
+        padding: 18px;
+        border: 1px solid rgba(37, 99, 255, 0.12);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .visual-line {
+        height: 11px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--brand), var(--cyan));
+      }
+
+      .visual-line:nth-child(2) {
+        width: 72%;
+        opacity: 0.58;
+      }
+
+      .visual-line:nth-child(3) {
+        width: 46%;
+        opacity: 0.38;
+      }
+
+      .form-mock {
+        display: grid;
+        gap: 12px;
+      }
+
+      .field {
+        display: grid;
+        align-items: center;
+        min-height: 50px;
+        padding: 0 14px;
+        border: 1px solid rgba(37, 99, 255, 0.16);
+        border-radius: 14px;
+        color: #8795ad;
+        background: #fff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .login-button {
+        width: 100%;
+        min-height: 52px;
+      }
+
+      .workspace-preview-section {
+        background: #fff;
+      }
+
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .workspace-mock {
+        display: grid;
+        grid-template-columns: 82px 1fr;
+        min-height: 560px;
+        border: 1px solid rgba(37, 99, 255, 0.14);
+        border-radius: 26px;
+        background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+        box-shadow: 0 22px 58px rgba(31, 59, 104, 0.12);
+        overflow: hidden;
+      }
+
+      .mock-side {
+        display: grid;
+        align-content: start;
+        gap: 14px;
+        padding: 18px 14px;
+        border-right: 1px solid rgba(37, 99, 255, 0.12);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .mock-side img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+        border-radius: 13px;
+        background: #fff;
+      }
+
+      .mock-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: rgba(37, 99, 255, 0.1);
+      }
+
+      .mock-dot.active {
+        background: linear-gradient(135deg, var(--brand), var(--cyan));
+      }
+
+      .mock-main {
+        display: grid;
+        grid-template-rows: 70px 1fr;
+      }
+
+      .mock-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        border-bottom: 1px solid rgba(37, 99, 255, 0.12);
+      }
+
+      .mock-head strong {
+        font-size: 18px;
+      }
+
+      .mock-content {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+        padding: 20px;
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .metric-card,
+      .table-card {
+        border: 1px solid rgba(37, 99, 255, 0.12);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 12px 28px rgba(31, 59, 104, 0.08);
+      }
+
+      .metric-card {
+        min-height: 114px;
+        padding: 16px;
+      }
+
+      .metric-card strong {
+        display: block;
+        color: var(--brand-deep);
+        font-size: 28px;
+      }
+
+      .metric-card span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .table-card {
+        display: grid;
+        gap: 10px;
+        min-height: 238px;
+        padding: 16px;
+      }
+
+      .table-line {
+        min-height: 38px;
+        border-radius: 12px;
+        background: #f1f6ff;
+      }
+
+      .trust-section {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+        gap: clamp(30px, 6vw, 88px);
+        align-items: center;
+        padding: clamp(68px, 8vw, 108px) clamp(18px, 6vw, 76px);
+        background:
+          linear-gradient(135deg, rgba(19, 33, 58, 0.96), rgba(23, 70, 199, 0.92)),
+          #13213a;
+      }
+
+      .trust-copy h2,
+      .trust-copy p,
+      .trust-copy .eyebrow {
+        color: #fff;
+      }
+
+      .trust-copy h2 {
+        background: var(--display-gradient-light);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 18px 42px rgba(0, 184, 169, 0.2);
+      }
+
+      .trust-copy p {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .trust-copy .eyebrow {
+        color: #9be8df;
+      }
+
+      .trust-lines {
+        display: grid;
+        gap: 14px;
+      }
+
+      .trust-lines span {
+        display: flex;
+        align-items: center;
+        min-height: 76px;
+        padding: 0 22px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .preview-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 26px clamp(18px, 6vw, 76px);
+        color: var(--muted);
+        border-top: 1px solid rgba(37, 99, 255, 0.12);
+        background: #fff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .preview-footer img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      @keyframes reveal-up {
+        from {
+          opacity: 0.2;
+          transform: translateY(42px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @supports (animation-timeline: view()) {
+        .story-copy,
+        .story-visual,
+        .role-copy,
+        .role-list,
+        .capability-grid article,
+        .login-mock,
+        .workspace-mock,
+        .trust-copy,
+        .trust-lines {
+          animation: reveal-up both;
+          animation-timeline: view();
+          animation-range: entry 12% cover 44%;
+        }
+      }
+
+      @media (max-width: 1120px) {
+        .product-header {
+          grid-template-columns: 1fr auto;
+        }
+
+        .product-nav {
+          display: none;
+        }
+
+        .hero-section,
+        .story-panel,
+        .story-panel.reverse,
+        .role-section,
+        .trust-section {
+          grid-template-columns: 1fr;
+        }
+
+        .story-panel.reverse .story-copy,
+        .story-panel.reverse .story-visual {
+          grid-column: auto;
+          grid-row: auto;
+        }
+
+        .login-preview-grid,
+        .workspace-grid,
+        .capability-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .product-header {
+          position: relative;
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        .header-entry,
+        .hero-entry,
+        .hero-proof {
+          width: 100%;
+        }
+
+        .header-entry select,
+        .header-entry button,
+        .primary-action {
+          flex: 1;
+        }
+
+        .hero-section {
+          min-height: auto;
+          padding-top: 36px;
+        }
+
+        h1 {
+          font-size: 36px;
+          line-height: 1.16;
+        }
+
+        .role-picker,
+        .hero-proof,
+        .metric-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-proof span {
+          border-right: 0;
+          border-bottom: 1px solid rgba(37, 99, 255, 0.1);
+        }
+
+        .hero-proof span:last-child {
+          border-bottom: 0;
+        }
+
+        .hero-visual,
+        .story-visual {
+          min-height: 320px;
+        }
+
+        .role-list a {
+          grid-template-columns: 48px 1fr;
+        }
+
+        .role-icon {
+          width: 48px;
+          height: 48px;
+        }
+
+        .role-list b {
+          grid-column: 2;
+        }
+
+        .workspace-mock {
+          grid-template-columns: 64px 1fr;
+        }
+
+        .preview-footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="product-header">
+      <a class="brand-lockup" href="#top" aria-label="职航产品首页">
+        <img class="logo-img" src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="职航" />
+        <span>
+          <strong>职航</strong>
+          <small>Career Intelligence Platform</small>
+        </span>
+      </a>
+
+      <div class="product-nav" aria-hidden="true">
+        <span>产品介绍</span>
+        <span>智能求职</span>
+        <span>企业招聘</span>
+        <span>治理后台</span>
+        <span>数据安全</span>
+        <span>服务支持</span>
+      </div>
+
+      <div class="header-entry">
+        <select id="topRole" aria-label="选择登录端口">
+          <option value="jobseeker">求职者端</option>
+          <option value="hr">企业 HR 端</option>
+          <option value="admin">后台管理员端</option>
+        </select>
+        <a id="topLogin" class="entry-button" href="#">登录</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">ZhiHang Career OS</p>
+          <h1>让求职、招聘与平台治理从同一个入口启航</h1>
+          <p class="hero-lede">
+            职航以统一品牌入口承接三类用户，先完成产品认知，再按身份进入求职者端、企业 HR 端或后台管理员端
+          </p>
+
+          <div class="hero-entry" aria-label="选择角色并进入对应登录页">
+            <div class="role-picker">
+              <label for="heroRole">选择你的身份</label>
+              <select id="heroRole">
+                <option value="jobseeker">求职者端</option>
+                <option value="hr">企业 HR 端</option>
+                <option value="admin">后台管理员端</option>
+              </select>
+            </div>
+            <a id="heroLogin" class="primary-action" href="#">进入求职者端</a>
+          </div>
+
+          <div class="hero-proof" aria-label="产品特征">
+            <span><strong>01</strong>单一产品首页</span>
+            <span><strong>03</strong>三端角色分流</span>
+            <span><strong>AI</strong>就业智能协同</span>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="产品主视觉占位">
+          <div class="visual-frame">
+            <img src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" />
+            <strong>产品主视觉占位</strong>
+            <span>后续可替换为正式产品截图、品牌宣传图或三端组合视觉</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="story" class="story-panel">
+        <div class="story-copy">
+          <p class="eyebrow">Product Story</p>
+          <h2>先让用户理解职航，再让用户选择身份</h2>
+          <p>产品首页承担介绍、建立信任和角色分流三件事，不在首页底部重复堆放三张登录卡片</p>
+        </div>
+        <div class="story-visual" aria-hidden="true">
+          <div class="placeholder-board">
+            <img src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" />
+            <span>首页介绍图占位</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-panel reverse">
+        <div class="story-copy">
+          <p class="eyebrow">Workspace Flow</p>
+          <h2>求职者、HR、管理员沿用同一套界面语言</h2>
+          <p>登录页、侧栏、顶部栏和内容区使用同一品牌色、同一字号层级、同一组件节奏，只保留业务内容差异</p>
+        </div>
+        <div class="story-visual" aria-hidden="true">
+          <div class="flow-stack">
+            <span>求职成长路径</span>
+            <span>招聘决策工作台</span>
+            <span>平台治理后台</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="roles" class="role-section">
+        <div class="role-copy">
+          <p class="eyebrow">Three Portals</p>
+          <h2>一个入口，三个站点</h2>
+          <p>用户在统一产品页选择身份后，跳转到对应角色的登录网站，再进入各自的业务工作台</p>
+        </div>
+
+        <div class="role-list" aria-label="三端角色说明">
+          <a data-role-link="jobseeker" href="#">
+            <i class="role-icon">求</i>
+            <span><strong>求职者端</strong><small>岗位推荐、简历画像、面试准备</small></span>
+            <b>求职者登录</b>
+          </a>
+          <a data-role-link="hr" href="#">
+            <i class="role-icon">HR</i>
+            <span><strong>企业 HR 端</strong><small>岗位管理、候选人筛选、招聘洞察</small></span>
+            <b>HR 登录</b>
+          </a>
+          <a data-role-link="admin" href="#">
+            <i class="role-icon">管</i>
+            <span><strong>后台管理员端</strong><small>审核治理、数据认领、系统运营</small></span>
+            <b>管理登录</b>
+          </a>
+        </div>
+      </section>
+
+      <section class="capability-section">
+        <div class="section-heading">
+          <p class="eyebrow">Capability Map</p>
+          <h2>把就业服务链路整理成清晰的产品能力</h2>
+        </div>
+        <div class="capability-grid">
+          <article>
+            <i>求</i>
+            <h3>求职成长闭环</h3>
+            <p>简历画像、岗位推荐、智能面试、学习补强形成连续路径</p>
+          </article>
+          <article>
+            <i>招</i>
+            <h3>招聘决策工作台</h3>
+            <p>岗位发布、候选人筛选、人才库检索和效果分析集中处理</p>
+          </article>
+          <article>
+            <i>治</i>
+            <h3>平台治理中枢</h3>
+            <p>企业、岗位、投诉、数据认领与 AI 质量治理统一管理</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="login-preview" class="login-preview-section">
+        <div class="section-heading">
+          <p class="eyebrow">Login Pages</p>
+          <h2>三端登录页统一品牌，同时保留角色气质</h2>
+          <p>logo、标题结构、账号中心和按钮风格保持一致，左侧内容根据求职、招聘、治理场景变化</p>
+        </div>
+
+        <div class="login-preview-grid">
+          <article class="login-mock">
+            <div class="login-mock-top">
+              <span class="mini-brand">
+                <img class="logo-img" src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" />
+                <span><strong>职航</strong><small>求职者端</small></span>
+              </span>
+            </div>
+            <div class="login-mock-body">
+              <p class="eyebrow">Jobseeker Center</p>
+              <h3>让每一次投递都看见下一步</h3>
+              <div class="login-visual-card"><span class="visual-line"></span><span class="visual-line"></span><span class="visual-line"></span></div>
+              <div class="form-mock"><span class="field">用户名 / 邮箱 / 手机号</span><span class="field">请输入密码</span><span class="login-button">进入求职工作台</span></div>
+            </div>
+          </article>
+
+          <article class="login-mock">
+            <div class="login-mock-top">
+              <span class="mini-brand">
+                <img class="logo-img" src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" />
+                <span><strong>职航</strong><small>企业 HR 端</small></span>
+              </span>
+            </div>
+            <div class="login-mock-body">
+              <p class="eyebrow">Recruiting Center</p>
+              <h3>把岗位、人才和决策节奏放到同一张屏</h3>
+              <div class="login-visual-card"><span class="visual-line"></span><span class="visual-line"></span><span class="visual-line"></span></div>
+              <div class="form-mock"><span class="field">企业 HR 账号</span><span class="field">请输入密码</span><span class="login-button">进入 HR 工作台</span></div>
+            </div>
+          </article>
+
+          <article class="login-mock">
+            <div class="login-mock-top">
+              <span class="mini-brand">
+                <img class="logo-img" src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" />
+                <span><strong>职航</strong><small>管理端</small></span>
+              </span>
+            </div>
+            <div class="login-mock-body">
+              <p class="eyebrow">Governance Center</p>
+              <h3>审核、数据、风控和运营从这里接入</h3>
+              <div class="login-visual-card"><span class="visual-line"></span><span class="visual-line"></span><span class="visual-line"></span></div>
+              <div class="form-mock"><span class="field">管理员账号</span><span class="field">请输入密码</span><span class="login-button">进入治理后台</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="workspace-preview" class="workspace-preview-section">
+        <div class="section-heading">
+          <p class="eyebrow">Workspaces</p>
+          <h2>内部详细页先统一外壳，再处理业务密度</h2>
+          <p>三端内部都使用浅色侧栏、统一 logo、轻量顶部栏、柔和内容底色和清晰数据组件</p>
+        </div>
+
+        <div class="workspace-grid">
+          <article class="workspace-mock">
+            <aside class="mock-side"><img src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" /><span class="mock-dot active"></span><span class="mock-dot"></span><span class="mock-dot"></span></aside>
+            <main class="mock-main">
+              <div class="mock-head"><strong>求职者首页</strong><span>Career Navigator</span></div>
+              <div class="mock-content"><div class="metric-row"><div class="metric-card"><strong>92%</strong><span>岗位匹配</span></div><div class="metric-card"><strong>24h</strong><span>待办提醒</span></div></div><div class="table-card"><span class="table-line"></span><span class="table-line"></span><span class="table-line"></span></div></div>
+            </main>
+          </article>
+
+          <article class="workspace-mock">
+            <aside class="mock-side"><img src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" /><span class="mock-dot active"></span><span class="mock-dot"></span><span class="mock-dot"></span></aside>
+            <main class="mock-main">
+              <div class="mock-head"><strong>招聘管理</strong><span>Recruitment Workspace</span></div>
+              <div class="mock-content"><div class="metric-row"><div class="metric-card"><strong>48</strong><span>候选人队列</span></div><div class="metric-card"><strong>88%</strong><span>筛选质量</span></div></div><div class="table-card"><span class="table-line"></span><span class="table-line"></span><span class="table-line"></span></div></div>
+            </main>
+          </article>
+
+          <article class="workspace-mock">
+            <aside class="mock-side"><img src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" /><span class="mock-dot active"></span><span class="mock-dot"></span><span class="mock-dot"></span></aside>
+            <main class="mock-main">
+              <div class="mock-head"><strong>治理后台</strong><span>Admin Console</span></div>
+              <div class="mock-content"><div class="metric-row"><div class="metric-card"><strong>126</strong><span>数据认领</span></div><div class="metric-card"><strong>7</strong><span>风险复核</span></div></div><div class="table-card"><span class="table-line"></span><span class="table-line"></span><span class="table-line"></span></div></div>
+            </main>
+          </article>
+        </div>
+      </section>
+
+      <section id="trust" class="trust-section">
+        <div class="trust-copy">
+          <p class="eyebrow">Trust & Governance</p>
+          <h2>品牌、权限和数据边界从入口开始统一</h2>
+          <p>每个角色进入自己的登录页和业务空间，后台承担审核、风控、日志与系统运营职责</p>
+        </div>
+        <div class="trust-lines">
+          <span>统一身份入口</span>
+          <span>分层数据流转</span>
+          <span>后台审核治理</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="preview-footer">
+      <span><img src="../../apps/web-admin/zhihagn-admin/zhihang-admin/src/assets/images/logo.png" alt="" />职航 Career Platform</span>
+      <span>统一产品入口 · 三端角色分流 · 后台治理闭环</span>
+    </footer>
+
+    <script>
+      const getLocalUrl = (port, path) => {
+        const protocol = window.location.protocol === "file:" ? "http:" : window.location.protocol
+        const hostname = window.location.hostname || "localhost"
+        return `${protocol}//${hostname}:${port}${path}`
+      }
+      const links = {
+        jobseeker: { text: "进入求职者端", href: getLocalUrl("5174", "/login") },
+        hr: { text: "进入企业 HR 端", href: getLocalUrl("5173", "/login") },
+        admin: { text: "进入后台管理员端", href: getLocalUrl("3000", "/login") },
+      }
+      const topRole = document.querySelector("#topRole")
+      const heroRole = document.querySelector("#heroRole")
+      const topLogin = document.querySelector("#topLogin")
+      const heroLogin = document.querySelector("#heroLogin")
+      const syncRole = (role) => {
+        const target = links[role] || links.jobseeker
+        topRole.value = role
+        heroRole.value = role
+        topLogin.href = target.href
+        heroLogin.href = target.href
+        heroLogin.textContent = target.text
+      }
+      document.querySelectorAll("[data-role-link]").forEach((link) => {
+        const target = links[link.dataset.roleLink]
+        if (target) link.href = target.href
+      })
+      syncRole("jobseeker")
+      topRole.addEventListener("change", (event) => syncRole(event.target.value))
+      heroRole.addEventListener("change", (event) => syncRole(event.target.value))
+    </script>
+  </body>
+</html>

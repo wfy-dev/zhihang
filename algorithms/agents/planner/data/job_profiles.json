@@ -1,0 +1,72 @@
+{
+  "Python后端开发工程师": {
+    "job_title": "Python后端开发工程师",
+    "required_abilities": {
+      "professional_skill": 85,
+      "project_experience": 70,
+      "communication": 70,
+      "learning_ability": 75,
+      "pressure_resistance": 75,
+      "career_fit": 80
+    },
+    "key_skills": ["Python", "Django/Flask", "MySQL", "Redis", "Docker"],
+    "typical_projects": ["高并发秒杀系统", "RESTful API设计", "微服务架构"],
+    "difficulty_level": "medium"
+  },
+  "前端开发工程师": {
+    "job_title": "前端开发工程师",
+    "required_abilities": {
+      "professional_skill": 80,
+      "project_experience": 75,
+      "communication": 75,
+      "learning_ability": 85,
+      "pressure_resistance": 70,
+      "career_fit": 75
+    },
+    "key_skills": ["React/Vue", "TypeScript", "Webpack", "CSS3", "性能优化"],
+    "typical_projects": ["单页应用(SPA)", "组件库开发", "性能优化实战"],
+    "difficulty_level": "medium"
+  },
+  "全栈开发工程师": {
+    "job_title": "全栈开发工程师",
+    "required_abilities": {
+      "professional_skill": 85,
+      "project_experience": 80,
+      "communication": 80,
+      "learning_ability": 90,
+      "pressure_resistance": 80,
+      "career_fit": 85
+    },
+    "key_skills": ["前端框架", "后端框架", "数据库", "DevOps", "系统设计"],
+    "typical_projects": ["完整Web应用", "前后端分离架构", "云原生应用"],
+    "difficulty_level": "hard"
+  },
+  "算法工程师": {
+    "job_title": "算法工程师",
+    "required_abilities": {
+      "professional_skill": 90,
+      "project_experience": 75,
+      "communication": 70,
+      "learning_ability": 95,
+      "pressure_resistance": 75,
+      "career_fit": 80
+    },
+    "key_skills": ["机器学习", "深度学习", "Python", "数学基础", "数据处理"],
+    "typical_projects": ["推荐系统", "图像识别", "NLP应用"],
+    "difficulty_level": "hard"
+  },
+  "测试开发工程师": {
+    "job_title": "测试开发工程师",
+    "required_abilities": {
+      "professional_skill": 75,
+      "project_experience": 70,
+      "communication": 75,
+      "learning_ability": 80,
+      "pressure_resistance": 70,
+      "career_fit": 75
+    },
+    "key_skills": ["自动化测试", "Python/Java", "测试框架", "CI/CD", "质量保障"],
+    "typical_projects": ["自动化测试平台", "性能测试系统", "质量监控体系"],
+    "difficulty_level": "easy"
+  }
+}

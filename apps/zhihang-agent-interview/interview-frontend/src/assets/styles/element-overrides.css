@@ -1,0 +1,310 @@
+/* 
+ * 职航 AI 面试平台 - Element Plus 组件主题覆写
+ * 根据 VIS 5.1 节规范，全面重塑组件质感
+ */
+
+/* ========================================
+   卡片组件 - Card Component
+   ======================================== */
+.el-card {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--gradient-card-soft) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft) !important;
+  transition: transform var(--motion-base), 
+              box-shadow var(--motion-base), 
+              border-color var(--motion-base);
+}
+
+.el-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary) !important;
+  box-shadow: var(--shadow-medium) !important;
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--line) !important;
+  padding: 18px 24px !important;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.el-card__body {
+  padding: 24px !important;
+}
+
+/* ========================================
+   按钮组件 - Button Component
+   ======================================== */
+
+/* 主按钮 - 渐变品牌色 */
+.el-button--primary {
+  background: var(--gradient-button-primary) !important;
+  border: none !important;
+  border-radius: 11px !important;
+  font-weight: 600;
+  box-shadow: 0 8px 16px rgba(37, 99, 255, 0.14);
+  transition: transform var(--motion-base), 
+              box-shadow var(--motion-base) !important;
+}
+
+.el-button--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(37, 99, 255, 0.28);
+  filter: brightness(1.05);
+}
+
+.el-button--primary:active {
+  transform: translateY(0);
+}
+
+/* 次要按钮 */
+.el-button--default {
+  border-radius: var(--radius-md) !important;
+  border-color: var(--line) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  transition: all var(--motion-base);
+}
+
+.el-button--default:hover {
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-primary) !important;
+  background: rgba(37, 99, 255, 0.05) !important;
+}
+
+/* 危险按钮 */
+.el-button--danger {
+  border-radius: var(--radius-md) !important;
+  transition: all var(--motion-base);
+}
+
+.el-button--danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(245, 108, 108, 0.3);
+}
+
+/* 胶囊形按钮（圆角） */
+.el-button.is-round {
+  border-radius: var(--radius-round) !important;
+  padding: 12px 28px;
+  font-weight: 600;
+}
+
+/* ========================================
+   输入框组件 - Input Component
+   ======================================== */
+.el-input__wrapper {
+  border-radius: var(--radius-md) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: border-color var(--motion-base), 
+              box-shadow var(--motion-base);
+  padding: 10px 16px !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-input__wrapper:hover {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 255, 0.08) !important;
+}
+
+.el-input__inner {
+  color: var(--ink) !important;
+  font-size: 14px;
+}
+
+.el-input__inner::placeholder {
+  color: var(--muted) !important;
+}
+
+/* ========================================
+   文本域组件 - Textarea Component
+   ======================================== */
+.el-textarea__inner {
+  border-radius: var(--radius-md) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: border-color var(--motion-base), 
+              box-shadow var(--motion-base);
+  padding: 12px 16px !important;
+}
+
+.el-textarea__inner:focus,
+.el-textarea__inner:hover {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 255, 0.08) !important;
+}
+
+/* ========================================
+   标签组件 - Tag Component
+   ======================================== */
+.el-tag {
+  border-radius: var(--radius-round) !important; /* 胶囊形 */
+  padding: 6px 16px;
+  font-weight: 600;
+  border: none;
+  transition: all var(--motion-base);
+}
+
+.el-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ========================================
+   对话框组件 - Dialog Component
+   ======================================== */
+.el-dialog {
+  border-radius: var(--radius-xl) !important;
+  background: var(--gradient-card-soft) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-strong) !important;
+  border: 1px solid var(--line);
+}
+
+.el-dialog__header {
+  padding: 24px 24px 16px !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.el-dialog__title {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.el-dialog__body {
+  padding: 24px !important;
+}
+
+/* ========================================
+   消息提示 - Message Component
+   ======================================== */
+.el-message {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-medium) !important;
+  border: 1px solid var(--line) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(10px);
+}
+
+.el-message--success {
+  border-left: 4px solid var(--cyan) !important;
+}
+
+.el-message--warning {
+  border-left: 4px solid var(--amber) !important;
+}
+
+.el-message--error {
+  border-left: 4px solid #f56c6c !important;
+}
+
+/* ========================================
+   加载动画 - Loading Component
+   ======================================== */
+.el-loading-mask {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(4px);
+}
+
+.el-loading-spinner .path {
+  stroke: var(--brand-primary) !important;
+}
+
+/* ========================================
+   下拉菜单 - Dropdown Component
+   ======================================== */
+.el-dropdown-menu {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-medium) !important;
+  border: 1px solid var(--line) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(10px);
+}
+
+.el-dropdown-menu__item {
+  transition: all var(--motion-base);
+}
+
+.el-dropdown-menu__item:hover {
+  background: rgba(37, 99, 255, 0.08) !important;
+  color: var(--brand-primary) !important;
+}
+
+/* ========================================
+   表格组件 - Table Component
+   ======================================== */
+.el-table {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.el-table th.el-table__cell {
+  background: rgba(37, 99, 255, 0.05) !important;
+  color: var(--ink) !important;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.el-table td.el-table__cell {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.el-table tr:hover > td {
+  background: rgba(37, 99, 255, 0.03) !important;
+}
+
+/* ========================================
+   分页组件 - Pagination Component
+   ======================================== */
+.el-pagination .el-pager li {
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--motion-base);
+}
+
+.el-pagination .el-pager li:hover {
+  color: var(--brand-primary) !important;
+}
+
+.el-pagination .el-pager li.is-active {
+  background: var(--gradient-button-primary) !important;
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ========================================
+   进度条组件 - Progress Component
+   ======================================== */
+.el-progress-bar__outer {
+  border-radius: var(--radius-round) !important;
+  background: rgba(37, 99, 255, 0.08) !important;
+}
+
+.el-progress-bar__inner {
+  border-radius: var(--radius-round) !important;
+  background: var(--gradient-button-primary) !important;
+  transition: width var(--motion-slow);
+}
+
+/* ========================================
+   步骤条组件 - Steps Component
+   ======================================== */
+.el-step__head.is-process {
+  color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+}
+
+.el-step__title.is-process {
+  color: var(--brand-primary) !important;
+  font-weight: 700;
+}
+
+.el-step__head.is-finish {
+  color: var(--cyan) !important;
+  border-color: var(--cyan) !important;
+}

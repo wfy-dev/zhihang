@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.UserBehaviorLogMapper">
+
+    <select id="selectByUserId" resultType="gzu.org.zhihangmanager.domain.UserBehaviorLog">
+        SELECT log_id, user_id, action_type, target_type, target_id, duration_seconds, action_time
+        FROM user_behavior_logs
+        WHERE user_id = #{userId}
+        ORDER BY action_time DESC
+    </select>
+
+    <select id="countByUserIdAndDays" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM user_behavior_logs
+        WHERE user_id = #{userId}
+          AND action_time >= NOW() - INTERVAL '#{days} days'
+    </select>
+    
+    <!-- 批量查询用户行为次数 -->
+    <select id="batchCountByUserIdsAndDays" resultType="java.util.HashMap">
+        SELECT user_id, COUNT(*) as count
+        FROM user_behavior_logs
+        WHERE user_id IN
+        <foreach collection="userIds" item="userId" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+          AND action_time >= NOW() - INTERVAL '#{days} days'
+        GROUP BY user_id
+    </select>
+    
+    <!-- 【接口三】查询用户行为日志时光轴（含关联实体名称） -->
+    <select id="selectBehaviorTimeline" resultType="gzu.org.zhihangmanager.controller.admin.vo.BehaviorTimelineVO">
+        SELECT 
+            b.log_id AS logId,
+            b.user_id AS userId,
+            b.action_type AS actionType,
+            b.target_type AS targetType,
+            b.target_id AS targetId,
+            b.duration_seconds AS durationSeconds,
+            b.action_time AS actionTime,
+            CASE 
+                WHEN b.target_type = 'job' THEN j.title
+                WHEN b.target_type = 'company' THEN c.name
+                WHEN b.target_type = 'experience' THEN e.title
+                WHEN b.target_type = 'resource' THEN r.title
+                ELSE NULL
+            END AS targetName
+        FROM user_behavior_logs b
+        LEFT JOIN jobs j ON b.target_type = 'job' AND b.target_id = j.job_id
+        LEFT JOIN companies c ON b.target_type = 'company' AND b.target_id = c.company_id
+        LEFT JOIN interview_experiences e ON b.target_type = 'experience' AND b.target_id = e.post_id
+        LEFT JOIN learning_resources r ON b.target_type = 'resource' AND b.target_id = r.resource_id
+        WHERE b.user_id = #{userId}
+        ORDER BY b.action_time DESC
+        LIMIT 100
+    </select>
+
+</mapper>

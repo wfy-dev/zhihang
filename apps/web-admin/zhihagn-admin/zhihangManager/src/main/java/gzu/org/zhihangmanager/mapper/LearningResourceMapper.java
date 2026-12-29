@@ -1,0 +1,12 @@
+package gzu.org.zhihangmanager.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import gzu.org.zhihangmanager.domain.LearningResource;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 学习资源 Mapper 接口
+ */
+@Mapper
+public interface LearningResourceMapper extends BaseMapper<LearningResource> {
+}

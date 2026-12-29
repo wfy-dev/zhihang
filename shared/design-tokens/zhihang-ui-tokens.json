@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "name": "zhihang-ui-tokens",
+    "version": "1.0.0",
+    "description": "Zhihang visual and motion design tokens for bright dynamic UI"
+  },
+  "color": {
+    "brand": {
+      "primary": "#2563FF",
+      "secondary": "#7C4DFF",
+      "accent": "#00C2A8",
+      "highlight": "#FF7A45"
+    },
+    "neutral": {
+      "bgCanvas": "#F4F8FF",
+      "bgElevated": "#EEF4FF",
+      "surface": "#FFFFFF",
+      "textPrimary": "#1C2A4B",
+      "textSecondary": "#5D6B8A",
+      "textTertiary": "#7A89A9",
+      "borderSoft": "#D7E3FF",
+      "borderStrong": "#B8CCFF"
+    },
+    "semantic": {
+      "success": "#16C47F",
+      "warning": "#FFB020",
+      "error": "#FF4D6D",
+      "info": "#2F80ED"
+    }
+  },
+  "gradient": {
+    "brandMain": "linear-gradient(135deg, #2563FF 0%, #7C4DFF 55%, #00C2A8 100%)",
+    "bgLight": "linear-gradient(180deg, #F7FBFF 0%, #EEF4FF 100%)",
+    "buttonPrimary": "linear-gradient(135deg, #2563FF 0%, #5B7BFF 100%)",
+    "cardGlow": "linear-gradient(135deg, rgba(37,99,255,0.12) 0%, rgba(124,77,255,0.1) 100%)"
+  },
+  "typography": {
+    "fontFamily": {
+      "base": "Inter, PingFang SC, Helvetica Neue, Arial, sans-serif"
+    },
+    "fontSize": {
+      "xs": "12px",
+      "sm": "14px",
+      "md": "16px",
+      "lg": "18px",
+      "xl": "22px",
+      "2xl": "28px",
+      "3xl": "36px"
+    },
+    "lineHeight": {
+      "tight": "1.25",
+      "normal": "1.5",
+      "relaxed": "1.7"
+    },
+    "fontWeight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "radius": {
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "pill": "999px"
+  },
+  "shadow": {
+    "soft": "0 8px 24px rgba(37, 99, 255, 0.08)",
+    "medium": "0 16px 40px rgba(28, 42, 75, 0.12)",
+    "focus": "0 0 0 3px rgba(37, 99, 255, 0.22)"
+  },
+  "motion": {
+    "duration": {
+      "fast": "140ms",
+      "base": "220ms",
+      "slow": "320ms",
+      "page": "420ms",
+      "data": "800ms"
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0.0, 0.0, 1.0)",
+      "enter": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "exit": "cubic-bezier(0.4, 0.0, 1, 1)"
+    }
+  },
+  "component": {
+    "button": {
+      "height": {
+        "sm": "32px",
+        "md": "40px",
+        "lg": "48px"
+      },
+      "radius": "12px"
+    },
+    "card": {
+      "radius": "16px",
+      "padding": "20px"
+    },
+    "input": {
+      "height": "44px",
+      "radius": "12px",
+      "borderColor": "#D7E3FF",
+      "focusBorderColor": "#2563FF"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "zhihang-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:jobseeker": "playwright test --project=jobseeker",
+    "test:hr": "playwright test --project=hr",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

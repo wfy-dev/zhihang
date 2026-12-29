@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhihang.dev/contracts/interview-chat-session-create.v1.schema.json",
+  "title": "Interview Chat Session Create V1",
+  "type": "object",
+  "required": [
+    "target_job_title",
+    "interview_mode"
+  ],
+  "properties": {
+    "target_job_title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "request_id": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "interview_mode": {
+      "type": "string",
+      "enum": [
+        "text",
+        "voice"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

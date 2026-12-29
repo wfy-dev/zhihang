@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gzu.org.zhihangmanager.mapper.AnnotationTaskMapper">
+
+    <!-- 分页查询标注任务列表 -->
+    <select id="selectTaskList" resultType="gzu.org.zhihangmanager.controller.admin.vo.AnnotationTaskVO">
+        SELECT
+            a.annotation_id AS taskId,
+            q.qa_id AS sessionId,
+            u.username AS candidateName,
+            j.title AS jobTitle,
+            h.hr_name AS hrName,
+            a.annotation_content AS instruction,
+            a.status AS status,
+            a.created_at AS assignedAt,
+            a.updated_at AS completedAt,
+            a.annotation_deadline AS annotationDeadline
+        FROM annotations a
+        LEFT JOIN qa_records q ON q.qa_id = a.qa_id
+        LEFT JOIN interview_sessions s ON s.session_id = q.session_id
+        LEFT JOIN users u ON u.user_id = s.user_id
+        LEFT JOIN jobs j ON j.job_id = s.job_id
+        LEFT JOIN hr_profiles h ON h.hr_id = a.hr_id
+        <where>
+            a.is_assigned_annotation = true
+            <if test="hrId != null">
+                AND a.hr_id = #{hrId}
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+        </where>
+        ORDER BY a.created_at DESC
+    </select>
+
+    <!-- 查询标注任务详情 -->
+    <select id="selectTaskDetail" resultType="gzu.org.zhihangmanager.controller.admin.vo.AnnotationTaskVO">
+        SELECT
+            a.annotation_id AS taskId,
+            q.qa_id AS sessionId,
+            u.username AS candidateName,
+            j.title AS jobTitle,
+            h.hr_name AS hrName,
+            a.annotation_content AS instruction,
+            a.status AS status,
+            a.created_at AS assignedAt,
+            a.updated_at AS completedAt,
+            a.annotation_deadline AS annotationDeadline,
+            a.quality_score AS qualityScore,
+            a.comment AS comment
+        FROM annotations a
+        LEFT JOIN qa_records q ON q.qa_id = a.qa_id
+        LEFT JOIN interview_sessions s ON s.session_id = q.session_id
+        LEFT JOIN users u ON u.user_id = s.user_id
+        LEFT JOIN jobs j ON j.job_id = s.job_id
+        LEFT JOIN hr_profiles h ON h.hr_id = a.hr_id
+        WHERE a.annotation_id = #{taskId}
+          AND a.is_assigned_annotation = true
+    </select>
+
+</mapper>

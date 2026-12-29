@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhihang.dev/contracts/interview-exp-recommend-response.v1.schema.json",
+  "title": "Interview Experience Recommendation Response V1",
+  "type": "object",
+  "required": [
+    "request_id",
+    "generated_at",
+    "items",
+    "stats"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recommendationItem"
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "candidate_count",
+        "returned_count",
+        "requested_top_n",
+        "used_fallback"
+      ],
+      "properties": {
+        "candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "returned_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requested_top_n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "used_fallback": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "exclude_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "number",
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "abilityDimension": {
+      "type": "string",
+      "enum": [
+        "professional_skill",
+        "project_experience",
+        "communication",
+        "learning_ability",
+        "pressure_resistance",
+        "career_fit"
+      ]
+    },
+    "recommendationItem": {
+      "type": "object",
+      "required": [
+        "exp_id",
+        "title",
+        "company",
+        "job_role",
+        "publish_time",
+        "score",
+        "tags",
+        "matched_weakness_dimensions",
+        "reason",
+        "ai_summary",
+        "high_frequency_questions"
+      ],
+      "properties": {
+        "exp_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "company": {
+          "type": "string",
+          "minLength": 1
+        },
+        "job_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publish_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "matched_weakness_dimensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/abilityDimension"
+          },
+          "default": []
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ai_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "high_frequency_questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "score_breakdown": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

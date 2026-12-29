@@ -1,0 +1,91 @@
+name: Zhihang CI/CD
+on:
+  push:
+    branches:
+      - master
+      - main
+
+jobs:
+  build-and-push:
+    name: 构建并推送镜像到阿里云
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        checkout: true
+
+      - name: 登录阿里云镜像仓库
+        run: |
+          echo "${{ secrets.ALIYUN_REGISTRY_PASSWORD }}" | docker login --username ${{ secrets.ALIYUN_REGISTRY_USER }} --password-stdin ${{ secrets.ALIYUN_REGISTRY_URL }}
+
+      - name: 批量构建并推送微服务镜像
+        run: |
+          IMAGE_TAG=$(echo $GIT_COMMIT | cut -c 1-8)
+          if [ -z "$IMAGE_TAG" ]; then IMAGE_TAG="latest"; fi
+
+          SERVICES=(
+            "api-gateway=."
+            "interview-backend=apps/zhihang-agent-interview/interview-backend"
+            "zhihang-manager=apps/web-admin/zhihagn-admin/zhihangManager"
+            "web-jobseeker=apps/web-jobseeker"
+            "web-hr=apps/web-hr"
+            "zhihang-admin-ui=apps/web-admin/zhihagn-admin/zhihang-admin"
+            "interview-frontend=apps/zhihang-agent-interview/interview-frontend"
+          )
+
+          for item in "${SERVICES[@]}"; do
+            SERVICE="${item%%=*}"
+            CONTEXT_DIR="${item##*=}"
+
+            echo "=========================================="
+            echo "  正在构建: $SERVICE"
+            echo "=========================================="
+
+            if [ "$SERVICE" = "api-gateway" ]; then
+              DOCKERFILE="apps/api-gateway/Dockerfile"
+            else
+              DOCKERFILE="$CONTEXT_DIR/Dockerfile"
+            fi
+
+            IMAGE_NAME="${{ secrets.ALIYUN_REGISTRY_URL }}/zhihang-wfy/zhihang"
+
+            docker build -t $IMAGE_NAME:$SERVICE-$IMAGE_TAG -t $IMAGE_NAME:$SERVICE-latest -f $DOCKERFILE $CONTEXT_DIR
+
+            docker push $IMAGE_NAME:$SERVICE-$IMAGE_TAG
+            docker push $IMAGE_NAME:$SERVICE-latest
+          done
+
+  deploy:
+    name: 自动部署到生产服务器
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: 通过 SSH 自动部署
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SERVER_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+
+          PORT=${DEPLOY_SERVER_PORT:-22}
+          ssh-keyscan -H -p $PORT ${{ secrets.DEPLOY_SERVER_IP }} >> ~/.ssh/known_hosts
+
+          echo "=========================================="
+          echo "  正在连接到服务器: ${{ secrets.DEPLOY_SERVER_IP }}"
+          echo "=========================================="
+
+          ssh -p $PORT ${{ secrets.DEPLOY_SERVER_USER }}@${{ secrets.DEPLOY_SERVER_IP }} "
+            cd /opt/zhihang || { echo '找不到目录 /opt/zhihang，请检查部署路径'; exit 1; }
+            echo '=> 拉取最新代码...'
+            git reset --hard
+            git pull origin main
+
+            echo '=> 拉取阿里云最新镜像...'
+            docker-compose pull
+
+            echo '=> 重启容器服务...'
+            docker-compose up -d
+
+            echo '=> 清理悬空废弃镜像...'
+            docker image prune -f
+
+            echo '✅ 部署完成！'
+          "
